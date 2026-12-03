@@ -1,0 +1,24 @@
+\begin{table}
+\caption{Validation Subgroup Error Analysis by Curvature Morphology and Clinical Status}
+\label{tab:week3_subgroup_error}
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+Model & Subgroup Category & Subgroup & N & MAE (°) & RMSE (°) & Median AE (°) & Max Error (°) & Bias (°) & ≤ 3° (%) & ≤ 5° (%) \\
+\midrule
+ConvNeXt-Tiny (Smooth L1 (β=2°)) & Overall & All Validation & 743 & 2.754100 & 3.576900 & 2.220600 & 17.390000 & -0.183800 & 62.850000 & 84.660000 \\
+ConvNeXt-Tiny (Smooth L1 (β=2°)) & Curvature Type & Straight & 257 & 2.686400 & 3.439800 & 2.152500 & 10.150000 & 0.137200 & 64.980000 & 85.990000 \\
+ConvNeXt-Tiny (Smooth L1 (β=2°)) & Curvature Type & Lordosis & 264 & 2.854700 & 3.690300 & 2.360000 & 17.390000 & -0.498800 & 60.980000 & 84.090000 \\
+ConvNeXt-Tiny (Smooth L1 (β=2°)) & Curvature Type & S-shaped & 147 & 2.639300 & 3.637800 & 2.007800 & 12.160000 & -0.471600 & 66.670000 & 84.350000 \\
+ConvNeXt-Tiny (Smooth L1 (β=2°)) & Curvature Type & Kyphosis & 75 & 2.857500 & 3.511600 & 2.470900 & 8.680000 & 0.389300 & 54.670000 & 82.670000 \\
+ConvNeXt-Tiny (Smooth L1 (β=2°)) & Clinical Status & Symptomatic & 721 & 2.736800 & 3.557400 & 2.220600 & 17.390000 & -0.185000 & 63.110000 & 85.160000 \\
+ConvNeXt-Tiny (Smooth L1 (β=2°)) & Clinical Status & Asymptomatic & 22 & 3.320500 & 4.167700 & 2.454900 & 9.200000 & -0.143300 & 54.550000 & 68.180000 \\
+Ensemble (Weighted Opt) & Overall & All Validation & 743 & 2.604100 & 3.327300 & 2.146000 & 11.790000 & 0.031700 & 64.870000 & 86.410000 \\
+Ensemble (Weighted Opt) & Curvature Type & Straight & 257 & 2.479100 & 3.196000 & 1.971700 & 9.890000 & 0.280600 & 68.870000 & 85.600000 \\
+Ensemble (Weighted Opt) & Curvature Type & Lordosis & 264 & 2.705300 & 3.418000 & 2.252500 & 10.090000 & -0.373300 & 61.740000 & 86.360000 \\
+Ensemble (Weighted Opt) & Curvature Type & S-shaped & 147 & 2.598300 & 3.380500 & 2.073900 & 11.790000 & -0.195800 & 66.670000 & 87.070000 \\
+Ensemble (Weighted Opt) & Curvature Type & Kyphosis & 75 & 2.687600 & 3.339700 & 2.567300 & 8.610000 & 1.050700 & 58.670000 & 88.000000 \\
+Ensemble (Weighted Opt) & Clinical Status & Symptomatic & 721 & 2.576900 & 3.291900 & 2.138400 & 11.790000 & 0.039500 & 65.330000 & 86.820000 \\
+Ensemble (Weighted Opt) & Clinical Status & Asymptomatic & 22 & 3.497100 & 4.330000 & 3.089600 & 9.890000 & -0.222000 & 50.000000 & 72.730000 \\
+\bottomrule
+\end{tabular}
+\end{table}

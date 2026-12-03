@@ -1,0 +1,138 @@
+{
+  "start_time": "2026-12-01 18:50:27",
+  "end_time": "2026-12-01 18:52:46",
+  "total_time_s": 138.9,
+  "step_timings_s": {
+    "step1_cache_lds_ram": 2.78,
+    "step2_train_models": 0.12,
+    "step3_tta3_inference": 123.8,
+    "step4_tables_conformal": 6.27,
+    "step5_plots_export": 5.88
+  },
+  "lds_summary": {
+    "min_w": 0.73,
+    "max_w": 3.5968,
+    "mean_kyphosis_w": 1.3552,
+    "mean_tail_lordosis_w": 1.7345,
+    "mean_center_w": 0.7725
+  },
+  "model_train_metrics": {
+    "convnext_tiny_lds": {
+      "mae": 2.8087,
+      "rmse": 3.5742,
+      "medae": 2.3131,
+      "r2": 0.9199,
+      "pearson_r": 0.9592,
+      "pearson_p": 0.0,
+      "within_3deg_pct": 61.91,
+      "within_5deg_pct": 84.39,
+      "bias": 0.1356,
+      "sd_diff": 3.574,
+      "loss": 1.9609,
+      "best_epoch": 18,
+      "experiment": "convnext_tiny_lds",
+      "backbone": "convnext_tiny",
+      "loss_fn": "lds_smooth_l1",
+      "epochs_run": 18,
+      "train_time_s": 957.99,
+      "avg_epoch_s": 53.22,
+      "start_time": "17:47:15",
+      "end_time": "18:03:13"
+    },
+    "resnet34_anat_fpn": {
+      "mae": 2.4527,
+      "rmse": 3.1234,
+      "medae": 2.0069,
+      "r2": 0.9388,
+      "pearson_r": 0.969,
+      "pearson_p": 0.0,
+      "within_3deg_pct": 69.85,
+      "within_5deg_pct": 89.1,
+      "bias": 0.0764,
+      "sd_diff": 3.1245,
+      "geom_mae": 2.4529,
+      "mre_px": 1.4202,
+      "loss": 3.3469,
+      "best_epoch": 22,
+      "experiment": "resnet34_anat_fpn",
+      "backbone": "resnet34",
+      "loss_fn": "anat_multitask_lds",
+      "epochs_run": 25,
+      "train_time_s": 1087.49,
+      "avg_epoch_s": 43.5,
+      "start_time": "18:03:13",
+      "end_time": "18:21:21"
+    },
+    "convnext_tiny_anat_fpn": {
+      "mae": 2.415,
+      "rmse": 3.1478,
+      "medae": 1.9414,
+      "r2": 0.9379,
+      "pearson_r": 0.9688,
+      "pearson_p": 0.0,
+      "within_3deg_pct": 69.31,
+      "within_5deg_pct": 88.69,
+      "bias": -0.0801,
+      "sd_diff": 3.1489,
+      "geom_mae": 2.4185,
+      "mre_px": 1.4534,
+      "loss": 3.3574,
+      "best_epoch": 18,
+      "experiment": "convnext_tiny_anat_fpn",
+      "backbone": "convnext_tiny",
+      "loss_fn": "anat_multitask_lds",
+      "epochs_run": 22,
+      "train_time_s": 1478.79,
+      "avg_epoch_s": 67.22,
+      "start_time": "18:21:22",
+      "end_time": "18:46:00"
+    }
+  },
+  "landmark_meta": {
+    "dual_coord_weight_cnx": 0.45,
+    "dual_val_mre_px": 1.3688,
+    "median_c7_vis_threshold": 0.5241
+  },
+  "ensemble_meta": {
+    "weights_dual_anat": {
+      "resnet34_anat_fpn": 0.4153,
+      "convnext_tiny_anat_fpn": 0.5847
+    },
+    "weights_hybrid": {
+      "holistic_5arch_w3": 0.0855,
+      "convnext_tiny_lds": 0.0,
+      "resnet34_anat_fpn": 0.3593,
+      "convnext_tiny_anat_fpn": 0.5552
+    },
+    "pb_val_fit": {
+      "slope": 0.9812,
+      "intercept": 0.0085
+    },
+    "pb_test_cal": {
+      "slope": 1.0113,
+      "slope_ci_low": 0.9931,
+      "slope_ci_high": 1.0301,
+      "intercept": -0.171,
+      "intercept_ci_low": -0.3398,
+      "intercept_ci_high": 0.0011,
+      "n_valid_pairs": 279378,
+      "k_offset": 10500,
+      "slope_includes_1": true,
+      "intercept_includes_0": true
+    }
+  },
+  "conformal_meta": {
+    "nnls_coefficients": [
+      0.88373,
+      0.14944,
+      0.0,
+      0.13416,
+      0.1002
+    ],
+    "sigma_floor_deg": 1.1575,
+    "q_homo_90%": 4.9824,
+    "q_adap_norm_90%": 2.1892,
+    "q_homo_95%": 6.0183,
+    "q_adap_norm_95%": 2.6146
+  }
+}

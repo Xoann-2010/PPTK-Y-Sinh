@@ -1,0 +1,8 @@
+Experiment,Architecture / Ensemble,Best Ep,Val MAE (°),Val RMSE (°),Median AE (°),R²,Pearson r,≤ 3° (%),≤ 5° (%),Bias (°),SD Diff (°),Start Time,End Time,Avg s/Ep,Real Time (s)
+resnet18_smooth_l1,ResNet-18 (Smooth L1 (β=2°)),17,2.8872,3.6557,2.5056,0.9162,0.9572,59.22,83.31,-0.086,3.6571,01:10:20 (W2),01:20:53 (W2),25.31,632.77
+resnet34_smooth_l1,ResNet-34 (Smooth L1),25,2.8113,3.6162,2.2238,0.918,0.9591,62.18,83.85,0.3759,3.5991,01:20:53 (W2),01:36:29 (W2),37.43,935.63
+resnet50_smooth_l1,ResNet-50 (Smooth L1 (β=2°)),17,2.9308,3.7087,2.4154,0.9138,0.9563,58.55,81.97,0.1703,3.7073,01:08:44,01:24:23,52.15,938.72
+efficientnet_v2_s_smooth_l1,EfficientNetV2-S (Smooth L1 (β=2°)),15,2.8426,3.5814,2.4547,0.9196,0.959,59.89,84.66,-0.1022,3.5824,01:24:23,01:42:47,61.29,1103.17
+convnext_tiny_smooth_l1,ConvNeXt-Tiny (Smooth L1 (β=2°)),16,2.7541,3.5769,2.2206,0.9198,0.9593,62.85,84.66,-0.1838,3.5746,01:42:47,02:00:30,59.01,1062.23
+ensemble_equal_5,Ensemble (Equal 5-Arch),0,2.6174,3.322,2.125,0.9308,0.9652,64.6,86.0,0.0349,3.324,Ensemble,Inference,0.0,0.0
+ensemble_weighted_opt,Ensemble (Weighted Opt),0,2.6041,3.3273,2.146,0.9306,0.9651,64.87,86.41,0.0317,3.3294,Ensemble,Inference,0.0,0.0

@@ -1,0 +1,30 @@
+\begin{table}
+\caption{Quantitative Anatomical Attention Localization on Independent Test Set (N=748)}
+\label{tab:week5_xai_localization}
+\begin{tabular}{llrrrrr}
+\toprule
+XAI Method & Subgroup & N & Pointing Game (%) & C2-C7 Attention Share (%) & C2-C7 ROI Area (%) & ROI Enrichment (x) \\
+\midrule
+ResNet-34 (Multi-Scale LayerCAM) & All Test & 748 & 88.640000 & 37.550000 & 14.170000 & 2.680000 \\
+ResNet-34 (Multi-Scale LayerCAM) & Straight & 258 & 84.500000 & 34.740000 & 13.950000 & 2.520000 \\
+ResNet-34 (Multi-Scale LayerCAM) & Lordosis & 264 & 98.480000 & 41.970000 & 14.410000 & 2.950000 \\
+ResNet-34 (Multi-Scale LayerCAM) & S-shaped & 149 & 92.620000 & 38.110000 & 14.280000 & 2.690000 \\
+ResNet-34 (Multi-Scale LayerCAM) & Kyphosis & 77 & 61.040000 & 30.760000 & 13.860000 & 2.240000 \\
+ConvNeXt-Tiny (Eigen-CAM Stage 4) & All Test & 748 & 100.000000 & 40.950000 & 14.170000 & 2.910000 \\
+ConvNeXt-Tiny (Eigen-CAM Stage 4) & Straight & 258 & 100.000000 & 40.460000 & 13.950000 & 2.920000 \\
+ConvNeXt-Tiny (Eigen-CAM Stage 4) & Lordosis & 264 & 100.000000 & 41.630000 & 14.410000 & 2.910000 \\
+ConvNeXt-Tiny (Eigen-CAM Stage 4) & S-shaped & 149 & 100.000000 & 41.180000 & 14.280000 & 2.910000 \\
+ConvNeXt-Tiny (Eigen-CAM Stage 4) & Kyphosis & 77 & 100.000000 & 39.790000 & 13.860000 & 2.880000 \\
+ConvNeXt-Tiny (Multi-Scale LayerCAM) & All Test & 748 & 99.600000 & 49.470000 & 14.170000 & 3.530000 \\
+ConvNeXt-Tiny (Multi-Scale LayerCAM) & Straight & 258 & 100.000000 & 49.530000 & 13.950000 & 3.590000 \\
+ConvNeXt-Tiny (Multi-Scale LayerCAM) & Lordosis & 264 & 99.620000 & 49.220000 & 14.410000 & 3.450000 \\
+ConvNeXt-Tiny (Multi-Scale LayerCAM) & S-shaped & 149 & 99.330000 & 49.960000 & 14.280000 & 3.540000 \\
+ConvNeXt-Tiny (Multi-Scale LayerCAM) & Kyphosis & 77 & 98.700000 & 49.160000 & 13.860000 & 3.570000 \\
+Fused Dual-Backbone CAM (ConvNeXt + ResNet-34) & All Test & 748 & 98.660000 & 45.950000 & 14.170000 & 3.280000 \\
+Fused Dual-Backbone CAM (ConvNeXt + ResNet-34) & Straight & 258 & 97.670000 & 45.030000 & 13.950000 & 3.260000 \\
+Fused Dual-Backbone CAM (ConvNeXt + ResNet-34) & Lordosis & 264 & 100.000000 & 47.380000 & 14.410000 & 3.330000 \\
+Fused Dual-Backbone CAM (ConvNeXt + ResNet-34) & S-shaped & 149 & 97.990000 & 46.670000 & 14.280000 & 3.310000 \\
+Fused Dual-Backbone CAM (ConvNeXt + ResNet-34) & Kyphosis & 77 & 98.700000 & 42.770000 & 13.860000 & 3.110000 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,96 @@
+{
+  "created_at": "2026-11-16 02:01:35",
+  "best_modern_loss": "smooth_l1",
+  "members": [
+    {
+      "experiment": "resnet18_smooth_l1",
+      "backbone": "resnet18",
+      "loss_fn": "smooth_l1",
+      "checkpoint": "best_resnet18_smooth_l1.pth",
+      "val_mae": 2.8872,
+      "equal_weight": 0.2,
+      "optimal_weight": 0.137244
+    },
+    {
+      "experiment": "resnet34_smooth_l1",
+      "backbone": "resnet34",
+      "loss_fn": "smooth_l1",
+      "checkpoint": "best_resnet34_smooth_l1.pth",
+      "val_mae": 2.8113,
+      "equal_weight": 0.2,
+      "optimal_weight": 0.280535
+    },
+    {
+      "experiment": "resnet50_smooth_l1",
+      "backbone": "resnet50",
+      "loss_fn": "smooth_l1",
+      "checkpoint": "best_resnet50_smooth_l1.pth",
+      "val_mae": 2.9308,
+      "equal_weight": 0.2,
+      "optimal_weight": 0.094072
+    },
+    {
+      "experiment": "efficientnet_v2_s_smooth_l1",
+      "backbone": "efficientnet_v2_s",
+      "loss_fn": "smooth_l1",
+      "checkpoint": "best_efficientnet_v2_s_smooth_l1.pth",
+      "val_mae": 2.8426,
+      "equal_weight": 0.2,
+      "optimal_weight": 0.144027
+    },
+    {
+      "experiment": "convnext_tiny_smooth_l1",
+      "backbone": "convnext_tiny",
+      "loss_fn": "smooth_l1",
+      "checkpoint": "best_convnext_tiny_smooth_l1.pth",
+      "val_mae": 2.7541,
+      "equal_weight": 0.2,
+      "optimal_weight": 0.344122
+    }
+  ],
+  "ensemble_equal_metrics": {
+    "mae": 2.6174,
+    "rmse": 3.322,
+    "medae": 2.125,
+    "r2": 0.9308,
+    "pearson_r": 0.9652,
+    "pearson_p": 0.0,
+    "within_3deg_pct": 64.6,
+    "within_5deg_pct": 86.0,
+    "bias": 0.0349,
+    "sd_diff": 3.324,
+    "experiment": "ensemble_equal_5",
+    "backbone": "5-Arch Equal Ensemble",
+    "loss_fn": "mixed",
+    "display_name": "Ensemble (Equal 5-Arch)",
+    "best_epoch": 0,
+    "epochs_run": 0,
+    "start_time": "Ensemble",
+    "end_time": "Inference",
+    "avg_epoch_s": 0.0,
+    "train_time_s": 0.0
+  },
+  "ensemble_weighted_metrics": {
+    "mae": 2.6041,
+    "rmse": 3.3273,
+    "medae": 2.146,
+    "r2": 0.9306,
+    "pearson_r": 0.9651,
+    "pearson_p": 0.0,
+    "within_3deg_pct": 64.87,
+    "within_5deg_pct": 86.41,
+    "bias": 0.0317,
+    "sd_diff": 3.3294,
+    "experiment": "ensemble_weighted_opt",
+    "backbone": "Optimal Weighted Ensemble",
+    "loss_fn": "mixed",
+    "display_name": "Ensemble (Weighted Opt)",
+    "best_epoch": 0,
+    "epochs_run": 0,
+    "start_time": "Ensemble",
+    "end_time": "Inference",
+    "avg_epoch_s": 0.0,
+    "train_time_s": 0.0
+  },
+  "recommended_for_week4": "ensemble_weighted_opt"
+}

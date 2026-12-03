@@ -1,0 +1,25 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+
+# OS & Office temp / lock files
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+
+# Heavy local datasets & generated image caches (preserved locally, excluded from GitHub 100 MiB/repo limits)
+/datasets-PNG/
+/datasets-JSON/
+/data/archives/*.zip
+!/data/archives/*.xlsx
+/data/cache_384_clahe/
+/data/cache_roi_week7/
+
+# Heavy PyTorch model weights (>40-108 MiB .pth files; config JSONs remain tracked)
+/outputs/checkpoints/*.pth
+!/outputs/checkpoints/*.json

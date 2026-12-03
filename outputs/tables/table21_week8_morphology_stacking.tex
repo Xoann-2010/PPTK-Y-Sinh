@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Neuro-Biomechanical Meta-Stacking for 4-Class Morphology on Test Set}
+\label{tab:week8_morphology}
+\begin{tabular}{lrlrrrrrrr}
+\toprule
+Classification Method & Test Acc (%) & 95% Boot CI (%) & Macro-F1 (%) & Cohen Kappa & Macro AUC (%) & F1 Lordosis (%) & F1 Straight (%) & F1 S-shaped (%) & F1 Kyphosis (%) \\
+\midrule
+1. Cobb-Only 1D Rule (Baseline) & 65.110000 & [61.63, 68.58] & 54.230000 & 0.481000 & 85.080000 & 79.440000 & 69.120000 & 12.150000 & 56.200000 \\
+2. W7 Stage-2 Dual-ZoomFPN CNN (TTA-3) & 75.940000 & [72.99, 78.74] & 72.750000 & 0.659500 & 92.150000 & 85.880000 & 79.850000 & 47.550000 & 77.710000 \\
+3. W7 Geometric-12 Classifier (Val-only) & 77.810000 & [74.87, 80.62] & 74.590000 & 0.679300 & 91.610000 & 87.680000 & 80.650000 & 43.150000 & 86.900000 \\
+4. W8 Rich Biomech-26 Ensemble (Train N=3,471) & 82.620000 & [80.08, 85.16] & 81.030000 & 0.751100 & 96.060000 & 89.300000 & 84.920000 & 61.480000 & 88.440000 \\
+5. W8 Neuro-Biomechanical Meta-Stacking (Raw) & 82.750000 & [80.08, 85.43] & 81.340000 & 0.753200 & 96.130000 & 89.090000 & 85.070000 & 61.990000 & 89.190000 \\
+6. W8 Calibrated Meta-Stacking (Final) & 83.020000 & [80.35, 85.70] & 81.580000 & 0.757200 & 96.130000 & 89.590000 & 85.290000 & 62.270000 & 89.190000 \\
+\bottomrule
+\end{tabular}
+\end{table}

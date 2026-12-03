@@ -1,0 +1,17 @@
+\begin{table}
+\caption{Modern Backbones Benchmarking and Multi-Model Ensemble on Validation Set (N=743)}
+\label{tab:week3_backbones_ensemble}
+\begin{tabular}{llrrrrrrrrrrllrr}
+\toprule
+Experiment & Architecture / Ensemble & Best Ep & Val MAE (°) & Val RMSE (°) & Median AE (°) & R² & Pearson r & ≤ 3° (%) & ≤ 5° (%) & Bias (°) & SD Diff (°) & Start Time & End Time & Avg s/Ep & Real Time (s) \\
+\midrule
+resnet18_smooth_l1 & ResNet-18 (Smooth L1 (β=2°)) & 17 & 2.887200 & 3.655700 & 2.505600 & 0.916200 & 0.957200 & 59.220000 & 83.310000 & -0.086000 & 3.657100 & 01:10:20 (W2) & 01:20:53 (W2) & 25.310000 & 632.770000 \\
+resnet34_smooth_l1 & ResNet-34 (Smooth L1) & 25 & 2.811300 & 3.616200 & 2.223800 & 0.918000 & 0.959100 & 62.180000 & 83.850000 & 0.375900 & 3.599100 & 01:20:53 (W2) & 01:36:29 (W2) & 37.430000 & 935.630000 \\
+resnet50_smooth_l1 & ResNet-50 (Smooth L1 (β=2°)) & 17 & 2.930800 & 3.708700 & 2.415400 & 0.913800 & 0.956300 & 58.550000 & 81.970000 & 0.170300 & 3.707300 & 01:08:44 & 01:24:23 & 52.150000 & 938.720000 \\
+efficientnet_v2_s_smooth_l1 & EfficientNetV2-S (Smooth L1 (β=2°)) & 15 & 2.842600 & 3.581400 & 2.454700 & 0.919600 & 0.959000 & 59.890000 & 84.660000 & -0.102200 & 3.582400 & 01:24:23 & 01:42:47 & 61.290000 & 1103.170000 \\
+convnext_tiny_smooth_l1 & ConvNeXt-Tiny (Smooth L1 (β=2°)) & 16 & 2.754100 & 3.576900 & 2.220600 & 0.919800 & 0.959300 & 62.850000 & 84.660000 & -0.183800 & 3.574600 & 01:42:47 & 02:00:30 & 59.010000 & 1062.230000 \\
+ensemble_equal_5 & Ensemble (Equal 5-Arch) & 0 & 2.617400 & 3.322000 & 2.125000 & 0.930800 & 0.965200 & 64.600000 & 86.000000 & 0.034900 & 3.324000 & Ensemble & Inference & 0.000000 & 0.000000 \\
+ensemble_weighted_opt & Ensemble (Weighted Opt) & 0 & 2.604100 & 3.327300 & 2.146000 & 0.930600 & 0.965100 & 64.870000 & 86.410000 & 0.031700 & 3.329400 & Ensemble & Inference & 0.000000 & 0.000000 \\
+\bottomrule
+\end{tabular}
+\end{table}

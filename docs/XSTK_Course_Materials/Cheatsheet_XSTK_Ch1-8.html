@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cheatsheet Xác suất – Thống kê (Ch1–Ch8)</title>
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: "Segoe UI", Arial, sans-serif; font-size: 7.4pt; line-height: 1.2; color: #000; }
+.page { width: 210mm; height: 297mm; padding: 3.5mm 3.5mm 3mm 3.5mm; overflow: hidden; page-break-after: always; position: relative; }
+.page:last-child { page-break-after: auto; }
+.cols { column-count: 3; column-gap: 2.2mm; column-fill: auto; height: 100%; column-rule: 0.3pt solid #999; }
+h1 { font-size: 9.4pt; text-align: center; background: #222; color: #fff; padding: 0.6mm; margin-bottom: 0.8mm; column-span: all; }
+h2 { font-size: 8.2pt; color: #fff; padding: 0.35mm 1mm; margin: 1mm 0 0.5mm; break-after: avoid; }
+h3 { font-size: 7.6pt; margin: 0.6mm 0 0.2mm; border-bottom: 0.4pt solid #888; break-after: avoid; }
+.c1 h2 { background: #455a64; } .c1 h3 { color: #37474f; }
+.c2 h2 { background: #1565c0; } .c2 h3 { color: #0d47a1; }
+.c3 h2 { background: #2e7d32; } .c3 h3 { color: #1b5e20; }
+.c4 h2 { background: #6a1b9a; } .c4 h3 { color: #4a148c; }
+.c5 h2 { background: #c62828; } .c5 h3 { color: #b71c1c; }
+.c6 h2 { background: #ef6c00; } .c6 h3 { color: #e65100; }
+.c7 h2 { background: #00838f; } .c7 h3 { color: #006064; }
+.c8 h2 { background: #ad1457; } .c8 h3 { color: #880e4f; }
+.tip h2 { background: #000; } .tip h3 { color: #000; }
+ul { padding-left: 2.6mm; } li { margin: 0.05mm 0; }
+p { margin: 0.2mm 0; }
+.f { font-family: "Cambria Math", "Cambria", "Times New Roman", serif; font-size: 7.8pt; white-space: nowrap; }
+.box { border: 0.5pt solid #555; background: #f3f3f3; padding: 0.5mm 0.8mm; margin: 0.5mm 0; break-inside: avoid; }
+.warn { border-left: 1.4pt solid #d50000; background: #fff3f3; padding: 0.3mm 0.8mm; margin: 0.5mm 0; break-inside: avoid; }
+.key { border-left: 1.4pt solid #2962ff; background: #eef3ff; padding: 0.3mm 0.8mm; margin: 0.5mm 0; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 0.4mm 0; break-inside: avoid; }
+td, th { border: 0.35pt solid #777; padding: 0.15mm 0.6mm; vertical-align: top; }
+th { background: #ddd; font-weight: 700; }
+b { font-weight: 700; }
+.ov { text-decoration: overline; }
+.sq { border-top: 0.5pt solid #000; padding-top: 0.1mm; }
+.fr { display: inline-block; vertical-align: middle; text-align: center; }
+.fr > span { display: block; padding: 0 0.3mm; }
+.fr > span:first-child { border-bottom: 0.5pt solid #000; }
+.small { font-size: 6.8pt; }
+.foot { position: absolute; bottom: 0.8mm; right: 4mm; font-size: 5pt; color: #777; }
+.p1 { font-size: 7.9pt; }
+.p1 .f { font-size: 8.3pt; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<div class="page p1"><div class="cols">
+<h1>CHEATSHEET XÁC SUẤT – THỐNG KÊ (Dr. Tran Anh Vu, SEEE–HUST) · Mặt 1: Ch1 → Ch4</h1>
+
+<div class="c1">
+<h2>CH1 · WHAT IS STATISTICS?</h2>
+<ul>
+<li><b>Population</b> (tổng thể, cỡ N) → đặc trưng = <b>Parameter</b> (μ, σ², p, ρ). <b>Sample</b> (mẫu, cỡ n &lt; N) → <b>Statistic</b> (x̄, s², p̂, r). Khảo sát toàn bộ = <b>census</b>.</li>
+<li><b>Descriptive</b>: tóm tắt, trình bày (đồ thị + số đo). <b>Inferential</b>: từ statistic suy ra parameter (ước lượng, dự đoán, quyết định). Độ tin cậy đo bằng <b>confidence level (1−α)</b> &amp; <b>significance level α</b>.</li>
+<li><b>Variable</b> (X,Y…), <b>values</b> (miền giá trị), <b>data</b> (giá trị quan sát). Univariate / Bivariate (2 biến) / Multivariate (≥2).</li>
+</ul>
+<table>
+<tr><th>Loại dữ liệu</th><th>Ví dụ</th><th>Được phép tính</th><th>Đồ thị / số đo</th></tr>
+<tr><td><b>Numerical</b> (interval, quantitative)</td><td>tuổi, thu nhập</td><td>Mọi phép tính</td><td>Histogram; mean, s</td></tr>
+<tr><td><b>Nominal</b> (categorical)</td><td>giới tính, hãng</td><td>Chỉ đếm tần số, tỉ lệ</td><td>Bar, Pie; mode, p</td></tr>
+<tr><td><b>Ordinal</b> (ranked)</td><td>Excellent/Good/Poor</td><td>Phép tính dựa trên thứ tự</td><td>median</td></tr>
+</table>
+<ul>
+<li><b>Discrete</b>: đếm được (0,1,2…) · <b>Continuous</b>: đo đạc, cả 1 khoảng.</li>
+<li><b>Frequency distribution</b>: bảng tần số; <b>relative freq</b> = f/n (tổng = 1). Pie: góc = rel.freq × 360°.</li>
+<li><b>Histogram</b>: rời rạc → mỗi giá trị 1 cột cùng bề rộng; liên tục → chia <i>classes</i> (mỗi quan sát thuộc đúng 1 lớp). Lớp không đều → dùng <b>density = rel.freq / class width</b>.</li>
+<li>Hình dạng: đối xứng (bell), <b>lệch phải/positive skew</b> (đuôi dài bên phải), <b>lệch trái/negative skew</b>.</li>
+</ul>
+</div>
+
+<div class="c2">
+<h2>CH2 · NUMERICAL DESCRIPTIVE MEASURES</h2>
+<h3>Central location</h3>
+<ul>
+<li><b>Mean</b>: <span class="f">μ = Σx<sub>i</sub>/N ; x̄ = Σx<sub>i</sub>/n</span>. Bảng tần số: <span class="f">x̄ = Σf<sub>i</sub>x<sub>i</sub>/n</span>. Nhạy với outlier.</li>
+<li><b>Median</b>: sắp xếp; n lẻ → giữa; n chẵn → TB 2 số giữa. Không nhạy outlier.</li>
+<li><b>Grouped data</b> (lớp có trung điểm m<sub>i</sub>, tần số f<sub>i</sub>): <span class="f">x̄ ≈ Σf<sub>i</sub>m<sub>i</sub>/n</span>; <span class="f">s² ≈ [Σf<sub>i</sub>m<sub>i</sub>² − (Σf<sub>i</sub>m<sub>i</sub>)²/n]/(n−1)</span>.</li>
+<li><b>Mode</b>: giá trị xuất hiện nhiều nhất (có thể nhiều mode; dữ liệu lớn dùng <i>modal class</i>).</li>
+<li>Đối xứng: mean = median = mode · Lệch phải: <b>mean &gt; median &gt; mode</b> · Lệch trái: mean &lt; median &lt; mode.</li>
+<li>Chọn: numerical → mean (có outlier → median) · ordinal → median · nominal → mode.</li>
+</ul>
+<h3>Variability</h3>
+<ul>
+<li><b>Range</b> = max − min (chỉ dùng 2 điểm đầu mút).</li>
+<li><span class="f">σ² = Σ(x−μ)²/N</span> ; <span class="f">s² = Σ(x−x̄)²/(n−1)</span> ; shortcut <span class="f">s² = [Σx² − (Σx)²/n]/(n−1)</span>. σ = √σ², s = √s².</li>
+<li><b>CV</b> = s/x̄ (σ/μ): biến thiên tương đối; SD lớn hơn ⇒ <b>rủi ro</b> cao hơn.</li>
+</ul>
+<div class="box"><b>Empirical rule</b> (histogram hình chuông): x̄±s ≈ <b>68%</b>, x̄±2s ≈ <b>95%</b>, x̄±3s ≈ <b>99.7%</b>; ⇒ <b>s ≈ Range/4</b>.<br>
+<b>Chebyshev</b> (mọi hình dạng, k&gt;1): <b>ít nhất 1−1/k²</b> trong x̄±ks (k=2: ≥75%; k=3: ≥88.9%); nhiều nhất 1/k² nằm ngoài.</div>
+<h3>Relative standing &amp; Box plot</h3>
+<ul>
+<li>Percentile p: p% nhỏ hơn, (100−p)% lớn hơn. Vị trí: <span class="f">L<sub>p</sub> = (n+1)·p/100</span> (dữ liệu đã sắp xếp) → nội suy.<br>VD n=10: L<sub>25</sub>=2.75 → x<sub>(2)</sub>+0.75(x<sub>(3)</sub>−x<sub>(2)</sub>). L<sub>p</sub> là <b>vị trí</b>, không phải giá trị!</li>
+<li>Q1=P25, Q2=P50=median, Q3=P75; decile 10%, 90%. <b>IQR = Q3 − Q1</b> (50% giữa).</li>
+<li><b>Box plot</b>: S, Q1, Q2, Q3, L. Fences: <b>Q1 − 1.5·IQR, Q3 + 1.5·IQR</b>; ngoài fences = outlier; whisker tới điểm xa nhất không phải outlier. Q3−Q2 &gt; Q2−Q1 ⇒ lệch phải.</li>
+</ul>
+<h3>Association (2 biến)</h3>
+<ul>
+<li><span class="f">σ<sub>xy</sub> = Σ(x−μ<sub>x</sub>)(y−μ<sub>y</sub>)/N</span> ; <span class="f">s<sub>xy</sub> = Σ(x−x̄)(y−ȳ)/(n−1) = [Σxy − ΣxΣy/n]/(n−1)</span>. Dấu cho biết chiều.</li>
+<li><b>Correlation</b> <span class="f">r = s<sub>xy</sub>/(s<sub>x</sub>s<sub>y</sub>)</span> ∈ [−1, 1]: ±1 tuyến tính mạnh, 0 không tuyến tính.</li>
+<li><b>Least squares</b>: <span class="f">ŷ = b̂<sub>0</sub> + b̂<sub>1</sub>x</span>, <span class="f">b̂<sub>1</sub> = s<sub>xy</sub>/s<sub>x</sub>²</span>, <span class="f">b̂<sub>0</sub> = ȳ − b̂<sub>1</sub>x̄</span>. Slope = thay đổi biên (variable cost/đơn vị); intercept = fixed cost.</li>
+<li><b>R² = r²</b>: % biến thiên của y được giải thích bởi x. <b>Correlation ≠ causation</b>.</li>
+</ul>
+<p class="small">VD: n=8, Σx=25, Σy=305, Σxy=1025, Σx²=93 → s<sub>xy</sub>=(1025−25·305/8)/7=10.268; s<sub>x</sub>²=(93−25²/8)/7=2.125; s<sub>y</sub>=8.839 → r=0.797.</p>
+</div>
+
+<div class="c3">
+<h2>CH3 · PROBABILITY</h2>
+<ul>
+<li><b>Random experiment</b> → <b>Sample space</b> S (các kết quả <i>mutually exclusive &amp; exhaustive</i>) · simple event · event A = tập kết quả.</li>
+<li>3 cách gán xác suất: <b>Classical</b> (đồng khả năng, 1/n) · <b>Relative frequency</b> (dữ liệu quá khứ: f/n) · <b>Subjective</b> (niềm tin). Yêu cầu: 0 ≤ P(O<sub>i</sub>) ≤ 1, ΣP(O<sub>i</sub>) = 1; P(A) = tổng P các simple events trong A.</li>
+</ul>
+<div class="box">
+<b>Complement</b>: P(A<sup>c</sup>) = 1 − P(A)<br>
+<b>Addition</b>: P(A∪B) = P(A) + P(B) − P(A∩B)<br>
+&nbsp;&nbsp;3 biến cố: P(A∪B∪C)=ΣP(A)−P(A∩B)−P(B∩C)−P(A∩C)+P(A∩B∩C)<br>
+<b>Conditional</b>: P(A|B) = P(A∩B)/P(B)<br>
+<b>Multiplication</b>: P(A∩B) = P(A|B)P(B) = P(B|A)P(A)<br>
+<b>Independent</b> ⇔ P(A|B)=P(A) ⇔ P(A∩B)=P(A)P(B)<br>
+<b>Mutually exclusive</b> ⇔ A∩B=∅ ⇔ P(A∩B)=0 ⇒ P(A∪B)=P(A)+P(B)
+</div>
+<div class="warn">Mutually exclusive (P(A)&gt;0, P(B)&gt;0) ⇒ <b>KHÔNG</b> độc lập (vì P(A|B)=0 ≠ P(A)).</div>
+<ul>
+<li><b>Joint probability table</b>: ô = P(A<sub>i</sub>∩B<sub>j</sub>); <b>marginal</b> = tổng hàng/cột (mỗi lề cộng = 1). Bảng đếm: chia tổng N. Kiểm tra độc lập: so P(A|B) với P(A) (chỉ cần 1 cặp khác ⇒ phụ thuộc). VD thăng chức: P(R)=54/270=.20, P(R|M)=46/230=.20 ⇒ độc lập.</li>
+<li><b>Probability tree</b>: nhân dọc nhánh (joint), cộng các nhánh cuối cùng thoả sự kiện.</li>
+<li><b>Total probability</b>: P(B) = P(B|A)P(A) + P(B|A<sup>c</sup>)P(A<sup>c</sup>).</li>
+</ul>
+<div class="key"><b>Bayes</b>: <span class="f">P(A|B) = P(B|A)P(A) / P(B)</span> &nbsp;(prior P(A) → likelihood P(B|A) → posterior P(A|B)).<br>
+VD xét nghiệm: P(D)=.04, P(+|D)=.94, P(+|D<sup>c</sup>)=.02 → P(+)=.0376+.0192=.0568 → P(D|+)=.0376/.0568=<b>.662</b>.<br>
+VD máy: P(good)=.9, P(def|good)=.01, P(def|bad)=.1 → P(def)=.019; P(good|def)=.009/.019=.47.</div>
+<ul><li>Hệ nối tiếp n linh kiện độc lập: P(hoạt động) = p<sup>n</sup>; “ít nhất 1” = 1 − P(không cái nào). VD 0.9<sup>5</sup>=.59 ⇒ P(hỏng)=.41.</li></ul>
+</div>
+
+<div class="c4">
+<h2>CH4 · RANDOM VARIABLES &amp; DISCRETE DISTRIBUTIONS</h2>
+<ul>
+<li><b>RV</b>: hàm gán số cho mỗi kết quả. Discrete (đếm được) / Continuous (không đếm được).</li>
+<li><b>pmf</b> p(x)=P(X=x): 0≤p(x)≤1, Σp(x)=1. <b>cdf</b> F(x)=P(X≤x)=Σ<sub>y≤x</sub>p(y): hàm bậc thang.</li>
+<li>Số nguyên: P(a≤X≤b)=F(b)−F(a−1); P(X=k)=F(k)−F(k−1); P(X≥k)=1−F(k−1); P(X&gt;k)=1−F(k).</li>
+</ul>
+<div class="box">
+<span class="f">E(X) = μ = Σx·p(x)</span> ; <span class="f">V(X) = σ² = Σ(x−μ)²p(x) = Σx²p(x) − μ²</span> ; σ = √V<br>
+E(c)=c · E(cX+b)=cE(X)+b · E(X+Y)=E(X)+E(Y) · độc lập: E(XY)=E(X)E(Y)<br>
+V(c)=0 · V(X+c)=V(X) · <b>V(cX+b)=c²V(X)</b><br>
+V(aX+bY)=a²V(X)+b²V(Y)+2ab·Cov(X,Y) (độc lập ⇒ Cov=0)
+</div>
+<p class="small">VD lương Y=200X+150, E(X)=2.4, V(X)=1.24 → E(Y)=630, V(Y)=200²·1.24=49 600, SD=222.7.</p>
+<h3>Bivariate distribution</h3>
+<ul>
+<li>p(x,y)=P(X=x, Y=y); ΣΣp=1; marginal p<sub>X</sub>(x)=Σ<sub>y</sub>p(x,y).</li>
+<li><span class="f">Cov = ΣΣ(x−μ<sub>x</sub>)(y−μ<sub>y</sub>)p(x,y) = ΣΣxy·p(x,y) − μ<sub>x</sub>μ<sub>y</sub></span>; <span class="f">ρ = Cov/(σ<sub>x</sub>σ<sub>y</sub>)</span>.</li>
+<li>P(X=x|Y=y)=p(x,y)/p<sub>Y</sub>(y). Độc lập ⇔ p(x,y)=p<sub>X</sub>(x)p<sub>Y</sub>(y) với <b>mọi</b> (x,y).</li>
+<li>Phân phối X+Y: gom các ô có x+y=c. E(X+Y)=E(X)+E(Y); V(X+Y)=V(X)+V(Y)+2Cov.</li>
+</ul>
+<h3>Bernoulli · Geometric · Binomial</h3>
+<ul>
+<li><b>Bernoulli</b>: 1 phép thử, P(X=1)=p, P(X=0)=q=1−p; E=p, V=pq.</li>
+<li><b>Geometric</b>: X = số lần thử đến khi thành công đầu tiên: <span class="f">p(x)=(1−p)<sup>x−1</sup>p</span>, x=1,2,… (Y=X−1 = số thất bại trước thành công).</li>
+<li><b>Binomial</b> (4 điều kiện): n cố định · 2 kết quả · p không đổi · các phép thử độc lập. X = số thành công.</li>
+</ul>
+<div class="box"><span class="f">P(X=x) = C<sub>n</sub><sup>x</sup> p<sup>x</sup>(1−p)<sup>n−x</sup></span>, <span class="f">C<sub>n</sub><sup>x</sup> = n!/[x!(n−x)!]</span>; <b>E = np, V = npq</b><br>
+Bảng tra = <b>tích luỹ P(X≤k)</b>. Excel: BINOM.DIST(x,n,p,TRUE/FALSE).<br>
+VD n=10, p=.2: P(0)=.1074, P(2)=.6778−.3758=.3020, P(X≤4)=.9672.</div>
+<h3>Poisson</h3>
+<ul>
+<li>Đếm số sự kiện (hiếm) trong 1 khoảng thời gian/không gian; các khoảng độc lập; P tỉ lệ với độ dài khoảng.</li>
+</ul>
+<div class="box"><span class="f">P(X=x) = e<sup>−μ</sup>μ<sup>x</sup>/x!</span>, x=0,1,2… ; <b>E(X)=V(X)=μ</b>; <b>μ = α·t</b> (rate × độ dài khoảng).<br>
+VD 360 xe/giờ → 1 phút μ=6: P(X=2)=e<sup>−6</sup>6²/2!=.0446; P(X≥4)=1−P(X≤3)=1−.151=.849.<br>
+<b>Xấp xỉ Binomial</b> khi n&gt;50 &amp; np&lt;5 (p nhỏ): μ=np. VD n=50, p=.02 → μ=1, P(X≤2)=.920.</div>
+</div>
+
+<div class="tip">
+<h2>★ MẸO NHẬN DIỆN (CH1–CH4)</h2>
+<ul>
+<li>Số chỉ là <b>mã</b> (1=IBM, 2=Dell; 1=có, 0=không) → vẫn là <b>Nominal</b>. Có thứ tự nhưng khoảng cách vô nghĩa (rating, xếp loại) → <b>Ordinal</b>.</li>
+<li>“Typical value” có outlier (thu nhập, giá nhà) → <b>median</b>; “size bán chạy nhất” → <b>mode</b>.</li>
+<li>“Which is riskier / more variable?” → so <b>SD</b> (mean khác nhau nhiều → so <b>CV</b>).</li>
+<li>Bảng “giá trị – số lần” → trung bình có trọng số Σf·x/n (KHÔNG chia cho số dòng).</li>
+<li>“Fixed cost / variable cost” → b̂<sub>0</sub> / b̂<sub>1</sub>; “% variation explained” → <b>R²</b>; “strength &amp; direction” → <b>r</b>.</li>
+<li>Bảng xác suất 2 chiều: <b>tính lề trước</b> → P(A|B) = ô / lề của B. Bảng đếm → chia tổng.</li>
+<li>Đề có “x% mắc bệnh / máy tốt”, “test đúng y%” rồi hỏi ngược → vẽ <b>cây 2 tầng</b>: tầng 1 = nguyên nhân (prior), tầng 2 = kết quả quan sát → Bayes.</li>
+<li>“and / both” → ∩ (nhân); “or / either” → ∪ (cộng − giao); “given / if / among those” → điều kiện |.</li>
+<li>Bảng pmf thiếu 1 giá trị / có hằng số k → dùng <b>Σp(x)=1</b>.</li>
+<li>Biến mới Y = a + bX (lương, lợi nhuận, chi phí) → dùng <b>luật E, V</b>, không cần lập bảng mới.</li>
+<li>Binomial cần p <b>không đổi</b> &amp; <b>độc lập</b>: rút không hoàn lại từ tập nhỏ → không phải Binomial (dùng quy tắc nhân có điều kiện / cây).</li>
+</ul>
+</div>
+<div class="foot">Mặt 1/2</div>
+</div></div>
+
+<!-- ======================= PAGE 2 ======================= -->
+<div class="page"><div class="cols">
+<h1>CHEATSHEET XÁC SUẤT – THỐNG KÊ · Mặt 2: Ch5 → Ch8 + MẸO NHẬN DIỆN</h1>
+
+<div class="c5">
+<h2>CH5 · CONTINUOUS DISTRIBUTIONS</h2>
+<ul>
+<li><b>P(X=c)=0</b> ⇒ P(a≤X≤b)=P(a&lt;X&lt;b) (≤ hay &lt; như nhau, khác với rời rạc!).</li>
+<li><b>pdf</b> f(x)≥0, ∫f(x)dx=1; <span class="f">P(a≤X≤b)=∫<sub>a</sub><sup>b</sup>f(x)dx</span> = diện tích dưới đường cong.</li>
+<li><b>cdf</b> <span class="f">F(x)=∫<sub>−∞</sub><sup>x</sup>f(y)dy</span>; P(a≤X≤b)=F(b)−F(a); P(X&gt;a)=1−F(a); <b>f(x)=F′(x)</b>.</li>
+<li><span class="f">E(X)=∫x f(x)dx</span>; <span class="f">E[h(X)]=∫h(x)f(x)dx</span>; <span class="f">V(X)=E(X²)−[E(X)]²</span>; E(aX+b)=aμ+b, V(aX+b)=a²σ².</li>
+<li>Tìm hằng số k: giải ∫f=1. VD f=kx trên [0,2] → 2k=1 → k=1/2.</li>
+</ul>
+<table>
+<tr><th>Phân phối</th><th>pdf / cdf</th><th>E, V</th></tr>
+<tr><td><b>Uniform</b> [a,b]</td><td>f=1/(b−a); F=(x−a)/(b−a); P = (độ dài đoạn)/(b−a)</td><td>(a+b)/2 ; (b−a)²/12</td></tr>
+<tr><td><b>Exponential</b> λ</td><td>f=λe<sup>−λx</sup>, x≥0; F=1−e<sup>−λx</sup>; <b>P(X&gt;a)=e<sup>−λa</sup></b>; P(a&lt;X&lt;b)=e<sup>−λa</sup>−e<sup>−λb</sup></td><td>1/λ ; 1/λ² (σ=1/λ)</td></tr>
+<tr><td><b>Normal</b> N(μ,σ²)</td><td>f=e<sup>−(x−μ)²/2σ²</sup>/(σ√2π); chuông, đối xứng quanh μ, điểm uốn μ±σ</td><td>μ ; σ²</td></tr>
+</table>
+<div class="box"><b>Chuẩn hoá</b>: <span class="f">Z = (X − μ)/σ ~ N(0,1)</span>, Φ(z)=P(Z≤z).<br>
+P(X≤a)=Φ((a−μ)/σ); P(X≥b)=1−Φ((b−μ)/σ); P(a≤X≤b)=Φ(·b)−Φ(·a); <b>Φ(−z)=1−Φ(z)</b>.<br>
+Tra ngược: z<sub>A</sub> sao cho P(Z&gt;z<sub>A</sub>)=A → tra 1−A trong bảng. VD z<sub>.025</sub>=1.96.<br>
+VD: μ=1000, σ=100: P(X&lt;1100)=Φ(1)=.8413. Lợi nhuận μ=10, σ=5: P(X&lt;0)=Φ(−2)=.0228.</div>
+<table class="small">
+<tr><th>z</th><td>1.00</td><td>1.28</td><td>1.645</td><td>1.96</td><td>2.00</td><td>2.33</td><td>2.575</td><td>3.00</td></tr>
+<tr><th>Φ(z)</th><td>.8413</td><td>.8997</td><td>.9500</td><td>.9750</td><td>.9772</td><td>.9901</td><td>.9950</td><td>.9987</td></tr>
+</table>
+<div class="key"><b>Normal xấp xỉ Binomial</b>: np≥5 &amp; nq≥5; μ=np, σ=√(npq). <b>Hiệu chỉnh liên tục ±0.5</b>: P(X=k)≈P(k−.5&lt;Y&lt;k+.5); P(X≤k)≈P(Y&lt;k+.5); P(X≥k)≈P(Y&gt;k−.5).<br>
+<b>Poisson ↔ Exponential</b>: số sự kiện trong t ~ Poisson(λt); thời gian giữa 2 sự kiện ~ Exp(λ). P(không sự kiện nào trong t) = e<sup>−λt</sup> (VD λ=6/phút, t=.5 → e<sup>−3</sup>=.0498).</div>
+</div>
+
+<div class="c6">
+<h2>CH6 · SAMPLING DISTRIBUTIONS</h2>
+<ul>
+<li>Sampling distribution của statistic cho biết statistic gần parameter tới mức nào. Chọn kỹ thuật theo <b>data type</b> (numerical/nominal) + <b>problem objective</b> (mô tả 1 tổng thể, so sánh 2 tổng thể, quan hệ 2 biến).</li>
+</ul>
+<div class="box"><b>Sample mean x̄</b>: <span class="f">μ<sub>x̄</sub> = μ</span>, <span class="f">σ<sub>x̄</sub><sup>2</sup> = σ²/n</span>, <b>standard error σ<sub>x̄</sub> = σ/√n</b>; <span class="f">Z = (x̄ − μ)/(σ/√n)</span><br>
+<b>CLT</b>: X normal ⇒ x̄ normal ∀n; X bất kỳ ⇒ x̄ ≈ normal khi <b>n ≥ 30</b>.<br>
+Tổng thể hữu hạn (N &lt; 20n): σ<sub>x̄</sub> = (σ/√n)·√[(N−n)/(N−1)].</div>
+<div class="box"><b>Sample proportion p̂ = X/n</b>: E(p̂)=p, V(p̂)=pq/n; nếu np≥5 &amp; nq≥5: <span class="f">Z = (p̂ − p)/√(pq/n)</span>.<br>
+VD p=.3, n=1000: σ<sub>p̂</sub>=.01449; P(p̂&gt;.32)=P(Z&gt;1.38)=.0838.</div>
+<div class="warn">“1 sản phẩm &gt; a” dùng σ; “<b>trung bình</b> của n sản phẩm &gt; a” dùng <b>σ/√n</b>. VD μ=32.2, σ=.3: P(X&gt;32)=P(Z&gt;−.67)=.7486; n=4: P(x̄&gt;32)=P(Z&gt;−1.33)=.9082.</div>
+</div>
+
+<div class="c7">
+<h2>CH7 · ESTIMATION (1 POPULATION)</h2>
+<ul>
+<li><b>Point estimator</b> (1 giá trị) vs <b>Interval estimator</b> (khoảng). Tính chất tốt: <b>Unbiased</b> E(θ̂)=θ · <b>Consistent</b> (n↑ ⇒ sai lệch↓) · <b>Relatively efficient</b> (phương sai nhỏ hơn). x̄ tốt nhất cho μ (V(median)=1.57σ²/n &gt; σ²/n). E(s²)=σ², E(p̂)=p.</li>
+</ul>
+<table>
+<tr><th>Tham số · điều kiện</th><th>Khoảng tin cậy (1−α)</th></tr>
+<tr><td>μ, <b>σ biết</b> (X chuẩn hoặc n≥30)</td><td><span class="f">x̄ ± z<sub>α/2</sub>·σ/√n</span></td></tr>
+<tr><td>μ, <b>σ chưa biết</b> (X chuẩn)</td><td><span class="f">x̄ ± t<sub>α/2, n−1</sub>·s/√n</span>, df = n−1</td></tr>
+<tr><td>p (nominal), np̂≥5, nq̂≥5</td><td><span class="f">p̂ ± z<sub>α/2</sub>·√(p̂q̂/n)</span></td></tr>
+</table>
+<table class="small">
+<tr><th>1−α</th><td>.90</td><td>.95</td><td>.99</td><th>t-table</th><td>t<sub>.05,14</sub>=1.761</td></tr>
+<tr><th>z<sub>α/2</sub></th><td>1.645</td><td>1.96</td><td>2.575</td><th>&nbsp;</th><td>t<sub>.025,40</sub>=2.021; t<sub>.05,20</sub>=1.725</td></tr>
+</table>
+<ul>
+<li><b>t-distribution</b>: chuông, đối xứng quanh 0, đuôi dày hơn Z; df↑ ⇒ t → Z (n&gt;200 dùng z). Bảng t: P(t &gt; t<sub>α,df</sub>) = α (đuôi phải).</li>
+<li>Bán độ rộng <span class="f">B = z<sub>α/2</sub>σ/√n</span>: (1−α)↑ ⇒ rộng hơn; σ↑ ⇒ rộng hơn; n↑ ⇒ hẹp hơn (n×4 ⇒ B/2).</li>
+<li>Diễn giải: μ là hằng số cố định → <b>KHÔNG</b> nói “95% xác suất μ nằm trong [LCL, UCL]”; mà là: lấy mẫu lặp lại, 95% các khoảng sẽ chứa μ (“19 out of 20”).</li>
+</ul>
+<div class="box"><b>Cỡ mẫu</b> (ước lượng trong ±B): <span class="f">n = (z<sub>α/2</sub>·σ / B)²</span> ; <span class="f">n = (z<sub>α/2</sub>·√(p̂q̂) / B)²</span> → <b>LUÔN làm tròn LÊN</b>. Chưa biết p̂ ⇒ dùng <b>p̂=0.5</b> (n lớn nhất).<br>
+VD σ=6, B=1, 99%: (2.575·6)²=238.7 → 239. VD B=.03, 95%, p̂=.5: 1067.1 → 1068.</div>
+</div>
+
+<div class="c8">
+<h2>CH8 · HYPOTHESIS TESTING (1 POPULATION)</h2>
+<ul>
+<li><b>H<sub>0</sub></b>: luôn có dấu “=” (μ=μ<sub>0</sub>, p=p<sub>0</sub>). <b>H<sub>A</sub></b>: điều cần chứng minh (≠, &lt;, &gt;) → đặt H<sub>A</sub> trước. Kết luận: “reject H<sub>0</sub>” hoặc “do not reject H<sub>0</sub>” — <b>không bao giờ “accept H<sub>0</sub>”</b>.</li>
+<li><b>Type I</b>: bác bỏ H<sub>0</sub> đúng (kết án người vô tội), P = <b>α</b> (significance level). <b>Type II</b>: không bác bỏ H<sub>0</sub> sai, P = <b>β</b>. <b>Power = 1 − β</b>. α↓ ⇒ β↑; n↑ ⇒ β↓.</li>
+</ul>
+<table>
+<tr><th>Kiểm định</th><th>Test statistic</th></tr>
+<tr><td>μ, σ biết</td><td><span class="f">z = (x̄ − μ<sub>0</sub>)/(σ/√n)</span></td></tr>
+<tr><td>μ, σ chưa biết</td><td><span class="f">t = (x̄ − μ<sub>0</sub>)/(s/√n)</span>, df=n−1</td></tr>
+<tr><td>p (np<sub>0</sub>, nq<sub>0</sub> ≥ 5)</td><td><span class="f">z = (p̂ − p<sub>0</sub>)/√(p<sub>0</sub>q<sub>0</sub>/n)</span> (dùng <b>p<sub>0</sub></b>!)</td></tr>
+</table>
+<table>
+<tr><th>H<sub>A</sub></th><th>Rejection region</th><th>p-value</th></tr>
+<tr><td>μ &gt; μ<sub>0</sub> (right)</td><td>z &gt; z<sub>α</sub></td><td>P(Z &gt; z)</td></tr>
+<tr><td>μ &lt; μ<sub>0</sub> (left)</td><td>z &lt; −z<sub>α</sub></td><td>P(Z &lt; z)</td></tr>
+<tr><td>μ ≠ μ<sub>0</sub> (two)</td><td>|z| &gt; z<sub>α/2</sub></td><td>2P(Z &gt; |z|)</td></tr>
+</table>
+<ul>
+<li><b>p-value</b> = mức α nhỏ nhất để bác bỏ H<sub>0</sub>. <b>p &lt; α ⇒ reject H<sub>0</sub></b>. p&lt;1%: overwhelming · 1–5%: strong · 5–10%: weak · &gt;10%: no evidence.</li>
+<li><b>6 bước</b>: (1) H<sub>0</sub>, H<sub>A</sub> (2) test statistic + phân phối (3) α (4) decision rule/critical value (5) tính giá trị (6) kết luận <b>trả lời câu hỏi gốc</b>.</li>
+</ul>
+<div class="box"><b>Tính β</b> (right-tail): x̄<sub>c</sub> = μ<sub>0</sub> + z<sub>α</sub>σ/√n; β = P(x̄ &lt; x̄<sub>c</sub> | μ=μ<sub>1</sub>) = Φ((x̄<sub>c</sub> − μ<sub>1</sub>)/(σ/√n)). (Left-tail: x̄<sub>c</sub>=μ<sub>0</sub>−z<sub>α</sub>σ/√n, β=P(x̄&gt;x̄<sub>c</sub>|μ<sub>1</sub>).)<br>
+VD μ<sub>0</sub>=170, σ=65, n=400, α=.05: x̄<sub>c</sub>=175.35; μ<sub>1</sub>=180 → β=Φ(−1.43)=.0764. α=.01 → x̄<sub>c</sub>=177.57, β=.2266. n=1000 → β≈0.</div>
+<ul><li>Liên hệ CI ↔ test 2 phía: bác bỏ H<sub>0</sub>: μ=μ<sub>0</sub> ở mức α ⇔ μ<sub>0</sub> nằm ngoài CI (1−α). Quy trình <b>ICI</b>: Identify → Compute → Interpret; nhớ kiểm tra điều kiện (X chuẩn? np≥5?).</li></ul>
+<p class="small">VD: μ<sub>0</sub>=130, x̄=126.8, σ=15, n=100 → z=−2.13, p=2(.0166)=.0332 &lt; .05 ⇒ reject. VD p: p̂=52/400=.13, p<sub>0</sub>=.1 → z=2.00, p=.0228 ⇒ reject.</p>
+</div>
+
+<div class="tip">
+<h2>★ MẸO NHẬN DIỆN DẠNG BÀI</h2>
+<table>
+<tr><th>Dấu hiệu trong đề</th><th>Dùng</th></tr>
+<tr><td>n lần thử độc lập, mỗi lần đúng/sai, p không đổi, “bao nhiêu lần thành công”</td><td><b>Binomial</b></td></tr>
+<tr><td>“số … mỗi giờ/phút/trang/km”, “rate/average … per”, sự kiện hiếm</td><td><b>Poisson</b> (đổi đơn vị μ!)</td></tr>
+<tr><td>“thời gian giữa/đến … tiếp theo”, “lifetime/tuổi thọ”, λ</td><td><b>Exponential</b></td></tr>
+<tr><td>“đều/equally likely trong [a,b]”, “uniformly distributed”</td><td><b>Uniform</b></td></tr>
+<tr><td>“normally distributed, mean …, sd …”, bell-shaped</td><td><b>Normal → Z</b></td></tr>
+<tr><td>“thử đến khi thành công lần đầu”</td><td><b>Geometric</b></td></tr>
+<tr><td>Binomial n lớn: p nhỏ, np&lt;5 · np≥5 &amp; nq≥5</td><td><b>Poisson</b> · <b>Normal ±0.5</b></td></tr>
+<tr><td>Biết P(B|A), hỏi P(A|B); “given test positive”, false positive, defective → máy nào</td><td><b>Bayes / tree</b></td></tr>
+<tr><td>Bảng 2 chiều (đếm/xác suất), “are they independent?”</td><td>Joint–marginal–conditional</td></tr>
+<tr><td>“at least one”, hệ nối tiếp</td><td>1 − P(none)</td></tr>
+<tr><td>“bell/mound-shaped” vs “không biết hình dạng”, “at least …%”</td><td><b>Empirical</b> vs <b>Chebyshev</b></td></tr>
+<tr><td>“mean/average of a sample of n …”</td><td>x̄, <b>σ/√n</b>, CLT</td></tr>
+<tr><td>“proportion, %, market share, yes/no, 1/0”</td><td><b>p̂</b> (nominal)</td></tr>
+<tr><td>“estimate, confidence interval, with 95% confidence”</td><td><b>CI (Ch7)</b></td></tr>
+<tr><td>“can we conclude/infer, is there evidence, α=…”</td><td><b>Test (Ch8)</b></td></tr>
+<tr><td>“estimate to within B”, “how large a sample”</td><td><b>n = (zσ/B)²</b> ↑</td></tr>
+</table>
+<table>
+<tr><th>Cụm từ</th><th>Ký hiệu</th><th>Rời rạc (bảng tích luỹ F)</th></tr>
+<tr><td>at most k / no more than k</td><td>X ≤ k</td><td>F(k)</td></tr>
+<tr><td>fewer than k / less than k</td><td>X &lt; k</td><td>F(k−1)</td></tr>
+<tr><td>at least k / no fewer than k</td><td>X ≥ k</td><td>1 − F(k−1)</td></tr>
+<tr><td>more than k / exceeds k</td><td>X &gt; k</td><td>1 − F(k)</td></tr>
+<tr><td>exactly k</td><td>X = k</td><td>F(k) − F(k−1)</td></tr>
+</table>
+<div class="key"><b>Chọn kỹ thuật suy luận</b>: Nominal → <b>p</b> → z. Numerical → <b>μ</b>: σ (population sd) <b>cho trước</b> → z; chỉ có dữ liệu/s → <b>t (n−1)</b>.<br>
+<b>Chiều H<sub>A</sub></b>: “different, changed, incorrect” → ≠ · “less, decreased, reduced, label unacceptable (&lt;500g)” → &lt; · “more, exceeds, increased, profit, &gt;10%” → &gt;.</div>
+<div class="key"><b>σ biết hay chưa?</b> “population standard deviation is…”, “from past experience σ = …”, “known to be” → <b>σ biết → z</b>. Chỉ có dữ liệu thô / “sample standard deviation s” → <b>t</b> (giả định X chuẩn; n&gt;200 ≈ z).</div>
+<div class="box"><b>Khung trình bày bài test</b>: H<sub>0</sub>: μ=μ<sub>0</sub> ; H<sub>A</sub>: μ … μ<sub>0</sub> → statistic &amp; phân phối → α → miền bác bỏ (critical) → tính z/t (+ p-value) → “Since … , we (do not) reject H<sub>0</sub>. There is (not) sufficient evidence to infer that …”.<br>
+<b>Khung CI</b>: xác định tham số → công thức → LCL, UCL → “We estimate with 95% confidence that μ lies between LCL and UCL.”</div>
+<div class="box"><b>Sơ đồ chọn phân phối</b>:<br>
+X <b>đếm</b> được? → có n phép thử cố định → <b>Binomial</b> (n&gt;50, np&lt;5 → Poisson; np, nq ≥5 → Normal) · không có n, đếm theo thời gian/không gian → <b>Poisson</b> · đếm số lần thử tới thành công đầu → <b>Geometric</b>.<br>
+X <b>đo</b> (liên tục)? → thời gian chờ/tuổi thọ → <b>Exponential</b> · đều trên [a,b] → <b>Uniform</b> · cho μ, σ “normal” → <b>Normal</b> · cho f(x) lạ → tích phân pdf.<br>
+Hỏi về <b>x̄ hoặc p̂</b> của mẫu → Ch6 (CLT); hỏi về <b>μ, p</b> chưa biết → Ch7 (CI) / Ch8 (test).</div>
+<div class="warn"><b>Bẫy hay gặp</b>: s² chia (n−1), σ² chia N · V(cX)=c²V(X), V(X−Y)=V(X)+V(Y)−2Cov · bảng Binomial/Poisson là <b>tích luỹ</b> · liên tục P(X=a)=0 · CI cho p dùng p̂, test cho p dùng p<sub>0</sub> · cỡ mẫu làm tròn lên · two-tail dùng α/2 · mutually exclusive ≠ independent · outlier → dùng median/IQR · Lp là vị trí.</div>
+</div>
+<div class="foot">Mặt 2/2</div>
+</div></div>
+
+</body>
+</html>

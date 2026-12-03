@@ -1,0 +1,271 @@
+{
+  "created_at": "2026-12-01 16:56:33",
+  "start_time": "2026-12-01 16:53:21",
+  "end_time": "2026-12-01 16:56:33",
+  "total_time_s": 192.32,
+  "step_timings_s": {
+    "step1_xai_748": 117.84,
+    "step2_outlier_and_figs": 9.33,
+    "step3_uncertainty_referral": 64.04,
+    "step4_calibration": 1.05
+  },
+  "train_mean_cobb": 9.0393,
+  "xai_overall_table9": [
+    {
+      "XAI Method": "ResNet-34 (Multi-Scale LayerCAM)",
+      "Subgroup": "All Test",
+      "N": 748,
+      "Pointing Game (%)": 88.64,
+      "C2-C7 Attention Share (%)": 37.55,
+      "C2-C7 ROI Area (%)": 14.17,
+      "ROI Enrichment (x)": 2.68
+    },
+    {
+      "XAI Method": "ConvNeXt-Tiny (Eigen-CAM Stage 4)",
+      "Subgroup": "All Test",
+      "N": 748,
+      "Pointing Game (%)": 100.0,
+      "C2-C7 Attention Share (%)": 40.95,
+      "C2-C7 ROI Area (%)": 14.17,
+      "ROI Enrichment (x)": 2.91
+    },
+    {
+      "XAI Method": "ConvNeXt-Tiny (Multi-Scale LayerCAM)",
+      "Subgroup": "All Test",
+      "N": 748,
+      "Pointing Game (%)": 99.6,
+      "C2-C7 Attention Share (%)": 49.47,
+      "C2-C7 ROI Area (%)": 14.17,
+      "ROI Enrichment (x)": 3.53
+    },
+    {
+      "XAI Method": "Fused Dual-Backbone CAM (ConvNeXt + ResNet-34)",
+      "Subgroup": "All Test",
+      "N": 748,
+      "Pointing Game (%)": 98.66,
+      "C2-C7 Attention Share (%)": 45.95,
+      "C2-C7 ROI Area (%)": 14.17,
+      "ROI Enrichment (x)": 3.28
+    }
+  ],
+  "c7_visibility_stats": {
+    "overall_mean": 0.5436,
+    "p0562_vis": 0.7441999912261963,
+    "p3833_vis": 0.44909998774528503
+  },
+  "uncertainty_stats": {
+    "sigma_arch_mean": 1.4902,
+    "sigma_tta_mean": 0.4908,
+    "sigma_total_mean": 1.5999,
+    "sigma_total_oot_mean": 1.8484,
+    "sigma_total_ok_mean": 1.5659,
+    "spearman_arch_r": 0.1211,
+    "spearman_arch_p": 0.0009087580061136458,
+    "spearman_total_r": 0.1288,
+    "spearman_total_p": 0.00041376029438726207,
+    "spearman_triage_r": 0.1484,
+    "spearman_triage_p": 4.624867706974455e-05,
+    "pearson_triage_r": 0.1934,
+    "pearson_triage_p": 9.740466878393405e-08,
+    "mannwhitney_sigma_U": 35790.0,
+    "mannwhitney_sigma_p": 0.000654110870543561,
+    "mannwhitney_triage_U": 36775.0,
+    "mannwhitney_triage_p": 9.707763069720938e-05
+  },
+  "calibration_summary": {
+    "val_fit": {
+      "ols_slope": 1.030866230623849,
+      "ols_intercept": -0.3113771571850279,
+      "deming": {
+        "slope": 0.934,
+        "intercept": 0.6278
+      },
+      "passing_bablok": {
+        "slope": 0.9399,
+        "slope_ci_low": 0.9205,
+        "slope_ci_high": 0.9595,
+        "intercept": 0.5669,
+        "intercept_ci_low": 0.3743,
+        "intercept_ci_high": 0.7222,
+        "n_valid_pairs": 275652,
+        "k_offset": 10765,
+        "slope_includes_1": false,
+        "intercept_includes_0": false
+      }
+    },
+    "test_eval": {
+      "Uncalibrated (Weighted Opt)": {
+        "formula": "y_cal = y",
+        "mae": 2.5966,
+        "rmse": 3.3626,
+        "medae": 2.0763,
+        "within_5deg_pct": 87.97,
+        "icc2_1": 0.96,
+        "ccc": 0.96,
+        "bland_altman": {
+          "n": 748,
+          "bias": -0.1809,
+          "bias_ci_low": -0.4221,
+          "bias_ci_high": 0.0603,
+          "sd_diff": 3.36,
+          "loa_low": -6.7665,
+          "loa_low_ci_low": -7.1788,
+          "loa_low_ci_high": -6.3541,
+          "loa_high": 6.4047,
+          "loa_high_ci_low": 5.9923,
+          "loa_high_ci_high": 6.8171,
+          "loa_width": 13.1712,
+          "within_loa_pct": 95.19,
+          "within_5deg_pct": 87.97,
+          "ttest_p": 0.14133541052760984,
+          "wilcoxon_p": 0.24921938364126972,
+          "prop_slope": -0.06042,
+          "prop_intercept": 0.3525,
+          "prop_r": -0.2117,
+          "prop_p": 5.03207438987216e-09
+        },
+        "passing_bablok": {
+          "slope": 0.9442,
+          "slope_ci_low": 0.9245,
+          "slope_ci_high": 0.9645,
+          "intercept": 0.4064,
+          "intercept_ci_low": 0.2098,
+          "intercept_ci_high": 0.616,
+          "n_valid_pairs": 279378,
+          "k_offset": 11430,
+          "slope_includes_1": false,
+          "intercept_includes_0": false
+        }
+      },
+      "OLS Calibration (Val-fitted)": {
+        "formula": "y_cal = 1.0309y -0.3114",
+        "mae": 2.5977,
+        "rmse": 3.3589,
+        "medae": 2.1559,
+        "within_5deg_pct": 87.97,
+        "icc2_1": 0.9613,
+        "ccc": 0.9612,
+        "bland_altman": {
+          "n": 748,
+          "bias": -0.2226,
+          "bias_ci_low": -0.4633,
+          "bias_ci_high": 0.0182,
+          "sd_diff": 3.3538,
+          "loa_low": -6.796,
+          "loa_low_ci_low": -7.2076,
+          "loa_low_ci_high": -6.3844,
+          "loa_high": 6.3508,
+          "loa_high_ci_low": 5.9392,
+          "loa_high_ci_high": 6.7624,
+          "loa_width": 13.1468,
+          "within_loa_pct": 95.59,
+          "within_5deg_pct": 87.97,
+          "ttest_p": 0.06992254412051006,
+          "wilcoxon_p": 0.13344952793415776,
+          "prop_slope": -0.02944,
+          "prop_intercept": 0.0367,
+          "prop_r": -0.1049,
+          "prop_p": 0.004081246940498274
+        },
+        "passing_bablok": {
+          "slope": 0.974,
+          "slope_ci_low": 0.9536,
+          "slope_ci_high": 0.9948,
+          "intercept": 0.1042,
+          "intercept_ci_low": -0.098,
+          "intercept_ci_high": 0.3178,
+          "n_valid_pairs": 279378,
+          "k_offset": 11593,
+          "slope_includes_1": false,
+          "intercept_includes_0": true
+        }
+      },
+      "Deming Inverse Cal (Val-fitted)": {
+        "formula": "y_cal = (y -0.6278) / 0.9340",
+        "mae": 2.6387,
+        "rmse": 3.4071,
+        "medae": 2.159,
+        "within_5deg_pct": 87.7,
+        "icc2_1": 0.9616,
+        "ccc": 0.9616,
+        "bland_altman": {
+          "n": 748,
+          "bias": -0.2356,
+          "bias_ci_low": -0.4798,
+          "bias_ci_high": 0.0085,
+          "sd_diff": 3.4012,
+          "loa_low": -6.902,
+          "loa_low_ci_low": -7.3194,
+          "loa_low_ci_high": -6.4846,
+          "loa_high": 6.4308,
+          "loa_high_ci_low": 6.0133,
+          "loa_high_ci_high": 6.8482,
+          "loa_width": 13.3328,
+          "within_loa_pct": 95.45,
+          "within_5deg_pct": 87.7,
+          "ttest_p": 0.058526442742439386,
+          "wilcoxon_p": 0.11863700613940935,
+          "prop_slope": 0.00918,
+          "prop_intercept": -0.3164,
+          "prop_r": 0.0328,
+          "prop_p": 0.3696751258228623
+        },
+        "passing_bablok": {
+          "slope": 1.0124,
+          "slope_ci_low": 0.9911,
+          "slope_ci_high": 1.0339,
+          "intercept": -0.2456,
+          "intercept_ci_low": -0.4552,
+          "intercept_ci_high": -0.0256,
+          "n_valid_pairs": 279378,
+          "k_offset": 11841,
+          "slope_includes_1": true,
+          "intercept_includes_0": false
+        }
+      },
+      "Passing-Bablok Inverse Cal (Val-fitted)": {
+        "formula": "y_cal = (y -0.5669) / 0.9399",
+        "mae": 2.6286,
+        "rmse": 3.3941,
+        "medae": 2.1378,
+        "within_5deg_pct": 87.43,
+        "icc2_1": 0.9617,
+        "ccc": 0.9616,
+        "bland_altman": {
+          "n": 748,
+          "bias": -0.2253,
+          "bias_ci_low": -0.4686,
+          "bias_ci_high": 0.0179,
+          "sd_diff": 3.3889,
+          "loa_low": -6.8675,
+          "loa_low_ci_low": -7.2835,
+          "loa_low_ci_high": -6.4516,
+          "loa_high": 6.4169,
+          "loa_high_ci_low": 6.001,
+          "loa_high_ci_high": 6.8328,
+          "loa_width": 13.2844,
+          "within_loa_pct": 95.32,
+          "within_5deg_pct": 87.43,
+          "ttest_p": 0.06938985366614818,
+          "wilcoxon_p": 0.14005108717727982,
+          "prop_slope": 0.00276,
+          "prop_intercept": -0.2496,
+          "prop_r": 0.0099,
+          "prop_p": 0.7875665197343729
+        },
+        "passing_bablok": {
+          "slope": 1.0059,
+          "slope_ci_low": 0.9848,
+          "slope_ci_high": 1.0273,
+          "intercept": -0.1784,
+          "intercept_ci_low": -0.3866,
+          "intercept_ci_high": 0.0417,
+          "n_valid_pairs": 279378,
+          "k_offset": 11798,
+          "slope_includes_1": true,
+          "intercept_includes_0": true
+        }
+      }
+    }
+  }
+}

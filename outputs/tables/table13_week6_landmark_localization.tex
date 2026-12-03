@@ -1,0 +1,31 @@
+\begin{table}
+\caption{23-Landmark Anatomical Localization on Independent Test Set (N=748)}
+\label{tab:week6_landmarks}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Model & Anatomical Subset & N Images & MRE (px) & MedRE (px) & SDR ≤2px (%) & SDR ≤4px (%) & SDR ≤6px (%) & C2 Tilt MAE (°) & C7 Tilt MAE (°) \\
+\midrule
+ResNet-34-AnatFPN & All 23 Landmarks (Overall) & 748 & 1.468000 & 1.165000 & 82.860000 & 98.130000 & 99.160000 & 1.766000 & 1.898000 \\
+ResNet-34-AnatFPN & C2 Region (0,1,4) & 748 & 1.429000 & 1.129000 & 83.910000 & 98.400000 & 99.290000 & 1.766000 & 1.898000 \\
+ResNet-34-AnatFPN & C3-C5 Mid-Cervical (5..16) & 748 & 1.457000 & 1.179000 & 82.890000 & 98.460000 & 99.280000 & 1.766000 & 1.898000 \\
+ResNet-34-AnatFPN & C6 Region (17..20) & 748 & 1.423000 & 1.120000 & 84.460000 & 98.330000 & 99.230000 & 1.766000 & 1.898000 \\
+ResNet-34-AnatFPN & C7 Region (2,3,21,22) & 748 & 1.578000 & 1.193000 & 80.380000 & 96.720000 & 98.660000 & 1.766000 & 1.898000 \\
+ResNet-34-AnatFPN & C7 Endplate | High C7 Vis & 374 & 1.280000 & 1.023000 & 87.570000 & 98.400000 & 99.060000 & 1.755000 & 1.713000 \\
+ResNet-34-AnatFPN & C7 Endplate | Low C7 Vis (Occluded) & 374 & 2.080000 & 1.488000 & 67.110000 & 91.710000 & 97.190000 & 1.776000 & 2.083000 \\
+ConvNeXt-Tiny-AnatFPN & All 23 Landmarks (Overall) & 748 & 1.485000 & 1.208000 & 81.070000 & 98.050000 & 99.290000 & 1.758000 & 1.833000 \\
+ConvNeXt-Tiny-AnatFPN & C2 Region (0,1,4) & 748 & 1.368000 & 1.127000 & 84.310000 & 98.440000 & 99.420000 & 1.758000 & 1.833000 \\
+ConvNeXt-Tiny-AnatFPN & C3-C5 Mid-Cervical (5..16) & 748 & 1.488000 & 1.230000 & 80.530000 & 98.300000 & 99.400000 & 1.758000 & 1.833000 \\
+ConvNeXt-Tiny-AnatFPN & C6 Region (17..20) & 748 & 1.455000 & 1.181000 & 83.050000 & 98.200000 & 99.400000 & 1.758000 & 1.833000 \\
+ConvNeXt-Tiny-AnatFPN & C7 Region (2,3,21,22) & 748 & 1.591000 & 1.229000 & 78.280000 & 96.860000 & 98.760000 & 1.758000 & 1.833000 \\
+ConvNeXt-Tiny-AnatFPN & C7 Endplate | High C7 Vis & 374 & 1.304000 & 1.119000 & 84.890000 & 98.260000 & 99.060000 & 1.775000 & 1.660000 \\
+ConvNeXt-Tiny-AnatFPN & C7 Endplate | Low C7 Vis (Occluded) & 374 & 2.056000 & 1.458000 & 67.510000 & 92.510000 & 97.460000 & 1.742000 & 2.006000 \\
+Dual-AnatFPN (w_cnx=0.45) & All 23 Landmarks (Overall) & 748 & 1.403000 & 1.125000 & 84.220000 & 98.450000 & 99.230000 & 1.696000 & 1.816000 \\
+Dual-AnatFPN (w_cnx=0.45) & C2 Region (0,1,4) & 748 & 1.308000 & 1.041000 & 86.850000 & 98.840000 & 99.290000 & 1.696000 & 1.816000 \\
+Dual-AnatFPN (w_cnx=0.45) & C3-C5 Mid-Cervical (5..16) & 748 & 1.399000 & 1.149000 & 84.040000 & 98.660000 & 99.340000 & 1.696000 & 1.816000 \\
+Dual-AnatFPN (w_cnx=0.45) & C6 Region (17..20) & 748 & 1.380000 & 1.104000 & 85.630000 & 98.660000 & 99.360000 & 1.696000 & 1.816000 \\
+Dual-AnatFPN (w_cnx=0.45) & C7 Region (2,3,21,22) & 748 & 1.513000 & 1.146000 & 81.380000 & 97.330000 & 98.730000 & 1.696000 & 1.816000 \\
+Dual-AnatFPN (w_cnx=0.45) & C7 Endplate | High C7 Vis & 374 & 1.218000 & 1.000000 & 88.500000 & 98.260000 & 99.060000 & 1.707000 & 1.646000 \\
+Dual-AnatFPN (w_cnx=0.45) & C7 Endplate | Low C7 Vis (Occluded) & 374 & 1.987000 & 1.376000 & 70.450000 & 93.850000 & 97.190000 & 1.685000 & 1.985000 \\
+\bottomrule
+\end{tabular}
+\end{table}

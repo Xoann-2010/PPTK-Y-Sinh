@@ -1,0 +1,25 @@
+\begin{table}
+\caption{Audit of Top 5 Accurate Cases and Top 10 Worst Outliers on Independent Test Set}
+\label{tab:week5_outlier_audit}
+\begin{tabular}{llllrlrrrrrrrl}
+\toprule
+Audit Group & Patient ID & Image & Curvature & Age & Gender & GT (°) & Opt (°) & TTA-3 (°) & Error (°) & |Error| (°) & Arch SD (°) & C7 Vis & Identified Mechanism \\
+\midrule
+Top 5 Best & P_3286 & 3286139.png & Straight & 39 & Female & 3.470000 & 3.400000 & 3.460000 & -0.010000 & 0.010000 & 0.840000 & 0.484600 & Exact Anatomical Consensus \\
+Top 5 Best & P_2720 & 2720132.png & Kyphosis & 32 & Female & 1.860000 & 1.970000 & 1.870000 & 0.010000 & 0.010000 & 1.150000 & 0.978400 & Exact Anatomical Consensus \\
+Top 5 Best & P_3695 & 3695146.png & Lordosis & 46 & Female & 7.020000 & 7.590000 & 7.030000 & 0.010000 & 0.010000 & 2.610000 & 0.553300 & Exact Anatomical Consensus \\
+Top 5 Best & P_3151 & 3151137.png & Straight & 37 & Female & 4.680000 & 4.180000 & 4.670000 & -0.010000 & 0.010000 & 2.340000 & 0.218400 & Exact Anatomical Consensus \\
+Top 5 Best & P_0723 & 0723153.png & S-shaped & 53 & Female & 13.460000 & 13.760000 & 13.440000 & -0.020000 & 0.020000 & 0.470000 & 0.824800 & Exact Anatomical Consensus \\
+Top 10 Worst & P_0562 & 0562139.png & Kyphosis & 39 & Female & -32.390000 & -13.360000 & -13.920000 & 18.470000 & 18.470000 & 2.970000 & 0.744200 & Extreme Negative Tail + C7 Shoulder Occlusion \\
+Top 10 Worst & P_3833 & 3833150.png & Kyphosis & 50 & Female & 21.940000 & 5.120000 & 4.130000 & -17.810000 & 17.810000 & 1.460000 & 0.449100 & Focal-vs-Global Kyphosis Paradox + Occluded C7 \\
+Top 10 Worst & P_3113 & 3113136.png & Straight & 36 & Female & 21.200000 & 11.610000 & 11.660000 & -9.540000 & 9.540000 & 1.540000 & 0.376400 & Low-Contrast C7 Endplate (Shoulder Overlap) \\
+Top 10 Worst & P_2708 & 2708132.png & Lordosis & 32 & Female & 23.650000 & 14.400000 & 14.150000 & -9.500000 & 9.500000 & 1.770000 & 0.497800 & Subtle Endplate Boundary / Morphological Ambiguity \\
+Top 10 Worst & P_2483 & 2483129.png & Lordosis & 29 & Female & 31.250000 & 22.190000 & 21.880000 & -9.370000 & 9.370000 & 0.600000 & 0.190700 & High-Lordosis Tail Shrinkage (Regression Dilution) \\
+Top 10 Worst & P_3447 & 3447140.png & Lordosis & 40 & Female & 44.380000 & 35.310000 & 35.040000 & -9.340000 & 9.340000 & 3.530000 & 0.452500 & High-Lordosis Tail Shrinkage (Regression Dilution) \\
+Top 10 Worst & P_2514 & 2514129.png & Lordosis & 29 & Female & 8.320000 & 17.710000 & 17.480000 & 9.160000 & 9.160000 & 0.830000 & 0.389200 & Subtle Endplate Boundary / Morphological Ambiguity \\
+Top 10 Worst & P_3321 & 3321139.png & Straight & 39 & Female & 6.230000 & -2.050000 & -2.520000 & -8.750000 & 8.750000 & 1.660000 & 0.426300 & Subtle Endplate Boundary / Morphological Ambiguity \\
+Top 10 Worst & P_1261 & 1261034.png & Straight & 34 & Male & 14.420000 & 5.420000 & 5.680000 & -8.740000 & 8.740000 & 1.220000 & 0.332000 & Low-Contrast C7 Endplate (Shoulder Overlap) \\
+Top 10 Worst & P_4529 & 4529027.png & Lordosis & 27 & Male & 10.340000 & 18.550000 & 18.950000 & 8.610000 & 8.610000 & 2.910000 & 0.190600 & Low-Contrast C7 Endplate (Shoulder Overlap) \\
+\bottomrule
+\end{tabular}
+\end{table}

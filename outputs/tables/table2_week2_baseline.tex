@@ -1,0 +1,13 @@
+\begin{table}
+\caption{Baseline Deep Regression Comparison on Validation Set}
+\label{tab:week2_baseline}
+\begin{tabular}{lllrrrrrrrrllrr}
+\toprule
+Experiment & Backbone & Loss Function & Best Epoch & Val MAE (°) & Val RMSE (°) & Median AE (°) & R² & Pearson r & ≤ 3° (%) & ≤ 5° (%) & Start Time & End Time & Avg s/Epoch & Real Time (s) \\
+\midrule
+resnet18_mse & resnet18 & mse & 6 & 3.094800 & 3.981400 & 2.594400 & 0.900600 & 0.949000 & 56.660000 & 81.430000 & 01:04:55 & 01:10:20 & 23.140000 & 324.010000 \\
+resnet18_smooth_l1 & resnet18 & smooth_l1 & 17 & 2.887200 & 3.655700 & 2.505600 & 0.916200 & 0.957200 & 59.220000 & 83.310000 & 01:10:20 & 01:20:53 & 25.310000 & 632.770000 \\
+resnet34_smooth_l1 & resnet34 & smooth_l1 & 25 & 2.811300 & 3.616200 & 2.223800 & 0.918000 & 0.959100 & 62.180000 & 83.850000 & 01:20:53 & 01:36:29 & 37.430000 & 935.630000 \\
+\bottomrule
+\end{tabular}
+\end{table}

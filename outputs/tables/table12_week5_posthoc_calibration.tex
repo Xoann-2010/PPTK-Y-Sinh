@@ -1,0 +1,14 @@
+\begin{table}
+\caption{Post-hoc Linear Calibration Results on Independent Test Set (N=748)}
+\label{tab:week5_posthoc_calibration}
+\begin{tabular}{llrrrrrrrrrlll}
+\toprule
+Calibration Method & Val-Fitted Formula & Test MAE (°) & Test RMSE (°) & MedAE (°) & ≤ 5° (%) & ICC(2,1) & Lin CCC & Bias (°) & Prop Bias Slope & Prop Bias p & PB Slope [95% CI] & PB Intercept [95% CI] & Slope=1 & Int=0 \\
+\midrule
+Uncalibrated (Weighted Opt) & y_cal = y & 2.596600 & 3.362600 & 2.076300 & 87.970000 & 0.960000 & 0.960000 & -0.180900 & -0.060420 & 0.000000 & 0.944 [0.924, 0.965] & +0.41 [+0.21, +0.62] & No \\
+OLS Calibration (Val-fitted) & y_cal = 1.0309y -0.3114 & 2.597700 & 3.358900 & 2.155900 & 87.970000 & 0.961300 & 0.961200 & -0.222600 & -0.029440 & 0.004100 & 0.974 [0.954, 0.995] & +0.10 [-0.10, +0.32] & Int=0 only \\
+Deming Inverse Cal (Val-fitted) & y_cal = (y -0.6278) / 0.9340 & 2.638700 & 3.407100 & 2.159000 & 87.700000 & 0.961600 & 0.961600 & -0.235600 & 0.009180 & 0.369700 & 1.012 [0.991, 1.034] & -0.25 [-0.46, -0.03] & Slope=1 only \\
+Passing-Bablok Inverse Cal (Val-fitted) & y_cal = (y -0.5669) / 0.9399 & 2.628600 & 3.394100 & 2.137800 & 87.430000 & 0.961700 & 0.961600 & -0.225300 & 0.002760 & 0.787600 & 1.006 [0.985, 1.027] & -0.18 [-0.39, +0.04] & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
