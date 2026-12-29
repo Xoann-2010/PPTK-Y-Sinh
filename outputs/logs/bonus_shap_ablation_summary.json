@@ -1,0 +1,341 @@
+{
+  "holistic_base_mae": 2.6009,
+  "holistic_rows": [
+    {
+      "Component": "ResNet-18",
+      "Solo Test MAE (°)": 2.9127,
+      "OLS Weight": 0.1501,
+      "Mean |SHAP| (°)": 1.3961,
+      "Test MAE If Dropped (°)": 2.609,
+      "ΔMAE If Dropped (°)": 0.0082
+    },
+    {
+      "Component": "ResNet-34",
+      "Solo Test MAE (°)": 2.8556,
+      "OLS Weight": 0.2565,
+      "Mean |SHAP| (°)": 2.2992,
+      "Test MAE If Dropped (°)": 2.6079,
+      "ΔMAE If Dropped (°)": 0.0071
+    },
+    {
+      "Component": "ResNet-50",
+      "Solo Test MAE (°)": 2.8955,
+      "OLS Weight": 0.1622,
+      "Mean |SHAP| (°)": 1.4725,
+      "Test MAE If Dropped (°)": 2.6113,
+      "ΔMAE If Dropped (°)": 0.0104
+    },
+    {
+      "Component": "EfficientNetV2-S",
+      "Solo Test MAE (°)": 2.8105,
+      "OLS Weight": 0.2098,
+      "Mean |SHAP| (°)": 2.015,
+      "Test MAE If Dropped (°)": 2.6032,
+      "ΔMAE If Dropped (°)": 0.0024
+    },
+    {
+      "Component": "ConvNeXt-Tiny",
+      "Solo Test MAE (°)": 2.6864,
+      "OLS Weight": 0.2517,
+      "Mean |SHAP| (°)": 2.3401,
+      "Test MAE If Dropped (°)": 2.646,
+      "ΔMAE If Dropped (°)": 0.0451
+    }
+  ],
+  "cascade_rows": [
+    {
+      "Ablation Scenario": "0. Full Multi-Stage Cascade (All 5 Components)",
+      "Weight / Group": "Sum = 1.0000",
+      "Mean |SHAP| (°)": 9.6166,
+      "Test MAE (°)": 2.1182,
+      "ΔMAE vs Full (°)": 0.0,
+      "Test RMSE (°)": 2.9186,
+      "Test ≤ 5° (%)": 93.45
+    },
+    {
+      "Ablation Scenario": "Drop Component: W11 Holistic (5-Arch)",
+      "Weight / Group": "w=0.0455 removed",
+      "Mean |SHAP| (°)": 0.4187,
+      "Test MAE (°)": 2.121,
+      "ΔMAE vs Full (°)": 0.0028,
+      "Test RMSE (°)": 2.929,
+      "Test ≤ 5° (%)": 93.45
+    },
+    {
+      "Ablation Scenario": "Drop Component: W13 S1 ResNet-34-AnatFPN",
+      "Weight / Group": "w=0.1375 removed",
+      "Mean |SHAP| (°)": 1.3039,
+      "Test MAE (°)": 2.1143,
+      "ΔMAE vs Full (°)": -0.0039,
+      "Test RMSE (°)": 2.9219,
+      "Test ≤ 5° (%)": 93.45
+    },
+    {
+      "Ablation Scenario": "Drop Component: W13 S1 ConvNeXt-AnatFPN",
+      "Weight / Group": "w=0.0933 removed",
+      "Mean |SHAP| (°)": 0.9084,
+      "Test MAE (°)": 2.1116,
+      "ΔMAE vs Full (°)": -0.0066,
+      "Test RMSE (°)": 2.9226,
+      "Test ≤ 5° (%)": 93.45
+    },
+    {
+      "Ablation Scenario": "Drop Component: W14 S2 ResNet-34-ZoomFPN",
+      "Weight / Group": "w=0.3554 removed",
+      "Mean |SHAP| (°)": 3.3853,
+      "Test MAE (°)": 2.1706,
+      "ΔMAE vs Full (°)": 0.0524,
+      "Test RMSE (°)": 2.9434,
+      "Test ≤ 5° (%)": 91.84
+    },
+    {
+      "Ablation Scenario": "Drop Component: W14 S2 ConvNeXt-ZoomFPN",
+      "Weight / Group": "w=0.3683 removed",
+      "Mean |SHAP| (°)": 3.6003,
+      "Test MAE (°)": 2.1644,
+      "ΔMAE vs Full (°)": 0.0462,
+      "Test RMSE (°)": 2.9872,
+      "Test ≤ 5° (%)": 93.45
+    },
+    {
+      "Ablation Scenario": "Drop Entire Stage-2 Zoom (Only W11 + S1)",
+      "Weight / Group": "Sum dropped w=0.7237",
+      "Mean |SHAP| (°)": 6.9856,
+      "Test MAE (°)": 2.3082,
+      "ΔMAE vs Full (°)": 0.19,
+      "Test RMSE (°)": 3.0642,
+      "Test ≤ 5° (%)": 90.78
+    },
+    {
+      "Ablation Scenario": "Drop Entire Stage-1 AnatFPN (Only W11 + S2)",
+      "Weight / Group": "Sum dropped w=0.2308",
+      "Mean |SHAP| (°)": 2.2123,
+      "Test MAE (°)": 2.1035,
+      "ΔMAE vs Full (°)": -0.0147,
+      "Test RMSE (°)": 2.9181,
+      "Test ≤ 5° (%)": 93.32
+    },
+    {
+      "Ablation Scenario": "Only Stage-2 Dual-ZoomFPN (Drop W11 & S1)",
+      "Weight / Group": "Sum dropped w=0.2763",
+      "Mean |SHAP| (°)": 2.631,
+      "Test MAE (°)": 2.1198,
+      "ΔMAE vs Full (°)": 0.0016,
+      "Test RMSE (°)": 2.9532,
+      "Test ≤ 5° (%)": 93.05
+    }
+  ],
+  "top10_biomech_shap": [
+    {
+      "Rank": 1,
+      "Feature": "chord_dev_C5_pct",
+      "Group": "G6_Chord_Sigmoid",
+      "Mean |SHAP| Overall": 1.9438,
+      "|SHAP| Lordosis": 2.7238,
+      "|SHAP| Straight": 0.5598,
+      "|SHAP| S-shaped": 0.604,
+      "|SHAP| Kyphosis": 3.8876
+    },
+    {
+      "Rank": 2,
+      "Feature": "chord_dev_C4_pct",
+      "Group": "G6_Chord_Sigmoid",
+      "Mean |SHAP| Overall": 1.5783,
+      "|SHAP| Lordosis": 1.7284,
+      "|SHAP| Straight": 0.1444,
+      "|SHAP| S-shaped": 1.2839,
+      "|SHAP| Kyphosis": 3.1566
+    },
+    {
+      "Rank": 3,
+      "Feature": "chord_dev_C6_pct",
+      "Group": "G6_Chord_Sigmoid",
+      "Mean |SHAP| Overall": 0.9565,
+      "|SHAP| Lordosis": 0.9941,
+      "|SHAP| Straight": 0.6948,
+      "|SHAP| S-shaped": 0.2242,
+      "|SHAP| Kyphosis": 1.9131
+    },
+    {
+      "Rank": 4,
+      "Feature": "ishihara_idx_pct",
+      "Group": "G6_Chord_Sigmoid",
+      "Mean |SHAP| Overall": 0.8572,
+      "|SHAP| Lordosis": 1.2557,
+      "|SHAP| Straight": 0.0472,
+      "|SHAP| S-shaped": 0.4587,
+      "|SHAP| Kyphosis": 1.6672
+    },
+    {
+      "Rank": 5,
+      "Feature": "chord_dev_C3_pct",
+      "Group": "G6_Chord_Sigmoid",
+      "Mean |SHAP| Overall": 0.5436,
+      "|SHAP| Lordosis": 0.7055,
+      "|SHAP| Straight": 0.661,
+      "|SHAP| S-shaped": 0.4262,
+      "|SHAP| Kyphosis": 0.3817
+    },
+    {
+      "Rank": 6,
+      "Feature": "y_c2c6_pred",
+      "Group": "G2_Surrogate_C2C6",
+      "Mean |SHAP| Overall": 0.3925,
+      "|SHAP| Lordosis": 0.3549,
+      "|SHAP| Straight": 0.1174,
+      "|SHAP| S-shaped": 0.3127,
+      "|SHAP| Kyphosis": 0.7849
+    },
+    {
+      "Rank": 7,
+      "Feature": "y_cobb_pred",
+      "Group": "G1_Global_Cobb",
+      "Mean |SHAP| Overall": 0.3107,
+      "|SHAP| Lordosis": 0.0283,
+      "|SHAP| Straight": 0.4352,
+      "|SHAP| S-shaped": 0.1863,
+      "|SHAP| Kyphosis": 0.5932
+    },
+    {
+      "Rank": 8,
+      "Feature": "sigmoid_cross_idx",
+      "Group": "G6_Chord_Sigmoid",
+      "Mean |SHAP| Overall": 0.2631,
+      "|SHAP| Lordosis": 0.5261,
+      "|SHAP| Straight": 0.0488,
+      "|SHAP| S-shaped": 0.3218,
+      "|SHAP| Kyphosis": 0.1555
+    },
+    {
+      "Rank": 9,
+      "Feature": "reg_opposition",
+      "Group": "G5_Regional_Arches",
+      "Mean |SHAP| Overall": 0.2514,
+      "|SHAP| Lordosis": 0.3982,
+      "|SHAP| Straight": 0.0256,
+      "|SHAP| S-shaped": 0.5028,
+      "|SHAP| Kyphosis": 0.079
+    },
+    {
+      "Rank": 10,
+      "Feature": "max_seg_opp",
+      "Group": "G5_Regional_Arches",
+      "Mean |SHAP| Overall": 0.0859,
+      "|SHAP| Lordosis": 0.0998,
+      "|SHAP| Straight": 0.0719,
+      "|SHAP| S-shaped": 0.1039,
+      "|SHAP| Kyphosis": 0.0678
+    }
+  ],
+  "feature_ablation_rows": [
+    {
+      "Feature Ablation Setting": "0. Full 26 Biomech Features (Baseline)",
+      "N Features": 26,
+      "Test Acc (%)": 82.62,
+      "ΔAcc (%)": 0.0,
+      "Macro-F1 (%)": 81.03,
+      "ΔMacro-F1 (%)": 0.0,
+      "F1 S-shaped (%)": 61.48,
+      "ΔF1 S-shaped (%)": 0.0,
+      "Macro AUC (%)": 96.06,
+      "Kappa": 0.7511
+    },
+    {
+      "Feature Ablation Setting": "Drop G6: Chord Deviations, Ishihara & Sigmoid Cross (6)",
+      "N Features": 20,
+      "Test Acc (%)": 74.2,
+      "ΔAcc (%)": -8.42,
+      "Macro-F1 (%)": 70.06,
+      "ΔMacro-F1 (%)": -10.97,
+      "F1 S-shaped (%)": 44.26,
+      "ΔF1 S-shaped (%)": -17.23,
+      "Macro AUC (%)": 92.91,
+      "Kappa": 0.6258
+    },
+    {
+      "Feature Ablation Setting": "Drop G5: Regional Arches C2–C4/C4–C7 & Opposition (5)",
+      "N Features": 21,
+      "Test Acc (%)": 83.29,
+      "ΔAcc (%)": 0.67,
+      "Macro-F1 (%)": 81.72,
+      "ΔMacro-F1 (%)": 0.69,
+      "F1 S-shaped (%)": 63.0,
+      "ΔF1 S-shaped (%)": 1.52,
+      "Macro AUC (%)": 96.02,
+      "Kappa": 0.7609
+    },
+    {
+      "Feature Ablation Setting": "Drop G4: 5 Inter-Segmental Angles C2–C3..C6–C7 (5)",
+      "N Features": 21,
+      "Test Acc (%)": 82.49,
+      "ΔAcc (%)": -0.13,
+      "Macro-F1 (%)": 80.86,
+      "ΔMacro-F1 (%)": -0.17,
+      "F1 S-shaped (%)": 61.76,
+      "ΔF1 S-shaped (%)": 0.28,
+      "Macro AUC (%)": 95.97,
+      "Kappa": 0.7492
+    },
+    {
+      "Feature Ablation Setting": "Drop G3: 6 Mean-Centered Endplate Tilts (6)",
+      "N Features": 20,
+      "Test Acc (%)": 82.75,
+      "ΔAcc (%)": 0.13,
+      "Macro-F1 (%)": 80.95,
+      "ΔMacro-F1 (%)": -0.08,
+      "F1 S-shaped (%)": 60.61,
+      "ΔF1 S-shaped (%)": -0.88,
+      "Macro AUC (%)": 96.0,
+      "Kappa": 0.7526
+    },
+    {
+      "Feature Ablation Setting": "Drop G2: C2–C6 Surrogate Angle Features (2)",
+      "N Features": 24,
+      "Test Acc (%)": 83.02,
+      "ΔAcc (%)": 0.4,
+      "Macro-F1 (%)": 81.65,
+      "ΔMacro-F1 (%)": 0.61,
+      "F1 S-shaped (%)": 63.12,
+      "ΔF1 S-shaped (%)": 1.64,
+      "Macro AUC (%)": 96.04,
+      "Kappa": 0.7587
+    },
+    {
+      "Feature Ablation Setting": "Drop G1: Global C2–C7 Cobb Angle Features (2)",
+      "N Features": 24,
+      "Test Acc (%)": 82.75,
+      "ΔAcc (%)": 0.13,
+      "Macro-F1 (%)": 81.28,
+      "ΔMacro-F1 (%)": 0.25,
+      "F1 S-shaped (%)": 61.82,
+      "ΔF1 S-shaped (%)": 0.34,
+      "Macro AUC (%)": 96.08,
+      "Kappa": 0.7539
+    },
+    {
+      "Feature Ablation Setting": "Drop G5 + G6: No Inflection / No Chord Geometry (11)",
+      "N Features": 15,
+      "Test Acc (%)": 74.47,
+      "ΔAcc (%)": -8.16,
+      "Macro-F1 (%)": 71.27,
+      "ΔMacro-F1 (%)": -9.76,
+      "F1 S-shaped (%)": 45.16,
+      "ΔF1 S-shaped (%)": -16.32,
+      "Macro AUC (%)": 92.94,
+      "Kappa": 0.6312
+    },
+    {
+      "Feature Ablation Setting": "Only G1: Global C2–C7 Cobb Only (2 features)",
+      "N Features": 2,
+      "Test Acc (%)": 66.58,
+      "ΔAcc (%)": -16.04,
+      "Macro-F1 (%)": 57.64,
+      "ΔMacro-F1 (%)": -23.4,
+      "F1 S-shaped (%)": 17.82,
+      "ΔF1 S-shaped (%)": -43.66,
+      "Macro AUC (%)": 85.87,
+      "Kappa": 0.5086
+    }
+  ],
+  "logreg_26_test_acc_pct": 80.88
+}

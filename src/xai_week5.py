@@ -236,9 +236,9 @@ def evaluate_xai_localization_on_test(
     Chạy định lượng XAI trên toàn bộ N=748 phim Test cho ResNet-34, ConvNeXt-Tiny, Eigen-CAM và Fused CAM.
     Trả về (table9_df, per_image_xai_df).
     """
-    cache_dir = os.path.join(base_dir, "data", "cache_384_clahe")
-    json_dir = os.path.join(base_dir, "datasets-JSON", "datasets-JSON")
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    cache_dir = os.path.join(base_dir, "data", "raw", "cache_384_clahe")
+    json_dir = os.path.join(base_dir, "data", "raw", "datasets-JSON", "datasets-JSON")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
 
     mean_gpu = torch.tensor([0.485, 0.456, 0.406], device=device, dtype=torch.float32).view(1, 3, 1, 1)
     std_gpu = torch.tensor([0.229, 0.224, 0.225], device=device, dtype=torch.float32).view(1, 3, 1, 1)

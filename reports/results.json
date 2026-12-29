@@ -1,0 +1,60 @@
+{
+  "n_test": 748,
+  "seed": 42,
+  "bootstrap_iters": 10000,
+  "resnet18_mse": {
+    "mae": 3.0754,
+    "medae": 2.5381,
+    "within_5deg_count": 606,
+    "within_5deg_pct": 81.02,
+    "bias": -0.2722,
+    "loa_low": -7.95,
+    "loa_high": 7.41
+  },
+  "cascade": {
+    "mae": 2.1182,
+    "mae_ci95": [
+      1.98,
+      2.267
+    ],
+    "medae": 1.5681,
+    "medae_ci95": [
+      1.472,
+      1.707
+    ],
+    "within_5deg_count": 699,
+    "within_5deg_pct": 93.45,
+    "bias": -0.1191,
+    "sd_diff": 2.9181,
+    "loa_low": -5.84,
+    "loa_high": 5.6,
+    "prop_bias_slope": -0.01183,
+    "prop_bias_p": 0.1809,
+    "icc_2_1": 0.9712,
+    "lin_ccc": 0.9712
+  },
+  "paired_comparison": {
+    "mean_ae_reduction": 0.9572,
+    "mean_ae_reduction_ci95": [
+      0.797,
+      1.113
+    ],
+    "wilcoxon_stat": 75916.0,
+    "wilcoxon_p": 1.9673829187632662e-27,
+    "table_2x2": {
+      "both_ok": 587,
+      "improved": 112,
+      "worse": 19,
+      "both_bad": 30
+    },
+    "mcnemar_exact_p": 3.107534600701465e-17
+  },
+  "conformal_mondrian_95": {
+    "all_covered": 722,
+    "all_pct": 96.52,
+    "kyphosis_n": 77,
+    "kyphosis_covered": 70,
+    "kyphosis_pct": 90.91,
+    "kyphosis_mae": 3.029
+  }
+}

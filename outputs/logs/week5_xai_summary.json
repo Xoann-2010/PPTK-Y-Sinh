@@ -1,13 +1,13 @@
 {
-  "created_at": "2026-12-01 16:56:33",
-  "start_time": "2026-12-01 16:53:21",
-  "end_time": "2026-12-01 16:56:33",
-  "total_time_s": 192.32,
+  "created_at": "2026-12-17 12:59:27",
+  "start_time": "2026-12-17 12:57:05",
+  "end_time": "2026-12-17 12:59:27",
+  "total_time_s": 142.56,
   "step_timings_s": {
-    "step1_xai_748": 117.84,
-    "step2_outlier_and_figs": 9.33,
-    "step3_uncertainty_referral": 64.04,
-    "step4_calibration": 1.05
+    "step1_xai_748": 85.32,
+    "step2_outlier_and_figs": 7.65,
+    "step3_uncertainty_referral": 48.75,
+    "step4_calibration": 0.72
   },
   "train_mean_cobb": 9.0393,
   "xai_overall_table9": [

@@ -87,7 +87,7 @@ def main():
     print(f"[{start_dt.strftime('%Y-%m-%d %H:%M:%S')}] [BẮT ĐẦU] KẾ HOẠCH TUẦN 6: ANATOMICAL 23-LANDMARK FPN + LDS + SPLIT-CONFORMAL", flush=True)
     print("=" * 88, flush=True)
 
-    ckpt_dir = os.path.join(BASE_DIR, "outputs", "checkpoints")
+    ckpt_dir = os.path.join(BASE_DIR, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(BASE_DIR, "data", "raw", "checkpoints")) else os.path.join(BASE_DIR, "outputs", "checkpoints")
     log_dir = os.path.join(BASE_DIR, "outputs", "logs")
     tables_dir = os.path.join(BASE_DIR, "outputs", "tables")
     figures_dir = os.path.join(BASE_DIR, "outputs", "figures")
@@ -98,9 +98,9 @@ def main():
     train_csv = os.path.join(BASE_DIR, "data", "processed", "train.csv")
     val_csv = os.path.join(BASE_DIR, "data", "processed", "val.csv")
     test_csv = os.path.join(BASE_DIR, "data", "processed", "test.csv")
-    img_dir = os.path.join(BASE_DIR, "datasets-PNG", "datasets-PNG")
-    cache_dir = os.path.join(BASE_DIR, "data", "cache_384_clahe")
-    json_dir = os.path.join(BASE_DIR, "datasets-JSON", "datasets-JSON")
+    img_dir = os.path.join(BASE_DIR, "data", "raw", "datasets-PNG", "datasets-PNG")
+    cache_dir = os.path.join(BASE_DIR, "data", "raw", "cache_384_clahe")
+    json_dir = os.path.join(BASE_DIR, "data", "raw", "datasets-JSON", "datasets-JSON")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[DEVICE] {device}" + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else ""), flush=True)

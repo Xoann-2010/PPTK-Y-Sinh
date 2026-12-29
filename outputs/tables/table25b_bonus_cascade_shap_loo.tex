@@ -1,0 +1,19 @@
+\begin{table}
+\caption{Exact Interventional SHAP and Stage Removal on Multi-Stage Cascade}
+\label{tab:bonus_cascade_shap}
+\begin{tabular}{llrrrrr}
+\toprule
+Ablation Scenario & Weight / Group & Mean |SHAP| (°) & Test MAE (°) & ΔMAE vs Full (°) & Test RMSE (°) & Test ≤ 5° (%) \\
+\midrule
+0. Full Multi-Stage Cascade (All 5 Components) & Sum = 1.0000 & 9.616600 & 2.118200 & 0.000000 & 2.918600 & 93.450000 \\
+Drop Component: W11 Holistic (5-Arch) & w=0.0455 removed & 0.418700 & 2.121000 & 0.002800 & 2.929000 & 93.450000 \\
+Drop Component: W13 S1 ResNet-34-AnatFPN & w=0.1375 removed & 1.303900 & 2.114300 & -0.003900 & 2.921900 & 93.450000 \\
+Drop Component: W13 S1 ConvNeXt-AnatFPN & w=0.0933 removed & 0.908400 & 2.111600 & -0.006600 & 2.922600 & 93.450000 \\
+Drop Component: W14 S2 ResNet-34-ZoomFPN & w=0.3554 removed & 3.385300 & 2.170600 & 0.052400 & 2.943400 & 91.840000 \\
+Drop Component: W14 S2 ConvNeXt-ZoomFPN & w=0.3683 removed & 3.600300 & 2.164400 & 0.046200 & 2.987200 & 93.450000 \\
+Drop Entire Stage-2 Zoom (Only W11 + S1) & Sum dropped w=0.7237 & 6.985600 & 2.308200 & 0.190000 & 3.064200 & 90.780000 \\
+Drop Entire Stage-1 AnatFPN (Only W11 + S2) & Sum dropped w=0.2308 & 2.212300 & 2.103500 & -0.014700 & 2.918100 & 93.320000 \\
+Only Stage-2 Dual-ZoomFPN (Drop W11 & S1) & Sum dropped w=0.2763 & 2.631000 & 2.119800 & 0.001600 & 2.953200 & 93.050000 \\
+\bottomrule
+\end{tabular}
+\end{table}

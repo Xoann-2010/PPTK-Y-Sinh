@@ -93,7 +93,7 @@ def train_lds_holistic_experiment(
 ):
     """Huấn luyện hoặc nạp checkpoint ConvNeXt-Tiny với LDSWeightedSmoothL1Loss."""
     exp_name = f"{backbone}_lds"
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
     log_dir = os.path.join(base_dir, "outputs", "logs")
     os.makedirs(ckpt_dir, exist_ok=True)
     os.makedirs(log_dir, exist_ok=True)
@@ -329,7 +329,7 @@ def train_anatomical_fpn_experiment(
 ):
     """Huấn luyện hoặc nạp checkpoint CervicalAnatomicalFPN chọn theo Val Fusion MAE."""
     exp_name = f"{backbone}_anat_fpn"
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
     log_dir = os.path.join(base_dir, "outputs", "logs")
     os.makedirs(ckpt_dir, exist_ok=True)
     os.makedirs(log_dir, exist_ok=True)

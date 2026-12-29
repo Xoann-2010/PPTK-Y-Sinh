@@ -269,7 +269,7 @@ def main():
     print(f"[{start_dt.strftime('%Y-%m-%d %H:%M:%S')}] [BẮT ĐẦU] KẾ HOẠCH TUẦN 4: ĐÁNH GIÁ ĐỘ TIN CẬY THỐNG KÊ Y SINH (TEST N=748)", flush=True)
     print("=" * 88, flush=True)
 
-    ckpt_dir = os.path.join(BASE_DIR, "outputs", "checkpoints")
+    ckpt_dir = os.path.join(BASE_DIR, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(BASE_DIR, "data", "raw", "checkpoints")) else os.path.join(BASE_DIR, "outputs", "checkpoints")
     log_dir = os.path.join(BASE_DIR, "outputs", "logs")
     tables_dir = os.path.join(BASE_DIR, "outputs", "tables")
     figures_dir = os.path.join(BASE_DIR, "outputs", "figures")
@@ -277,8 +277,8 @@ def main():
         os.makedirs(d, exist_ok=True)
 
     test_csv = os.path.join(BASE_DIR, "data", "processed", "test.csv")
-    img_dir = os.path.join(BASE_DIR, "datasets-PNG", "datasets-PNG")
-    cache_dir = os.path.join(BASE_DIR, "data", "cache_384_clahe")
+    img_dir = os.path.join(BASE_DIR, "data", "raw", "datasets-PNG", "datasets-PNG")
+    cache_dir = os.path.join(BASE_DIR, "data", "raw", "cache_384_clahe")
     ens_cfg_path = os.path.join(ckpt_dir, "ensemble_week3_config.json")
 
     if not os.path.exists(ens_cfg_path):

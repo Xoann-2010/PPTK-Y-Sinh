@@ -29,7 +29,7 @@ CURV_TO_IDX = {c: i for i, c in enumerate(CURVATURE_CLASSES)}
 
 def extract_stage1_dual_preds(base_dir: str, device: torch.device) -> dict:
     """Suy luận hoặc nạp cache dự đoán Stage-1 Dual-AnatFPN (w_cnx=0.45 cho mốc, 0.5847 cho góc)."""
-    cache_384 = os.path.join(base_dir, "data", "cache_384_clahe")
+    cache_384 = os.path.join(base_dir, "data", "raw", "cache_384_clahe")
     os.makedirs(cache_384, exist_ok=True)
     npz_path = os.path.join(cache_384, "stage1_dual_preds_384.npz")
 
@@ -47,8 +47,8 @@ def extract_stage1_dual_preds(base_dir: str, device: torch.device) -> dict:
 
     t0 = time.time()
     full_csv = os.path.join(base_dir, "data", "processed", "full_dataset.csv")
-    img_dir = os.path.join(base_dir, "datasets-PNG", "datasets-PNG")
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    img_dir = os.path.join(base_dir, "data", "raw", "datasets-PNG", "datasets-PNG")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
 
     lm_map = prepare_landmarks_cache(base_dir, img_size=384)
     ds = CSXAWeek6Dataset(
@@ -110,7 +110,7 @@ def prepare_stage2_zoom_cache(
     Cắt ảnh RoI cột sống trực tiếp từ ảnh X-quang gốc + áp dụng Spine-Local CLAHE.
     Trả về từ điển pid -> {"roi_box": np.ndarray([x0_384, y0_384, side_384]), "out_size": int}.
     """
-    roi_dir = os.path.join(base_dir, "data", "cache_roi_week7")
+    roi_dir = os.path.join(base_dir, "data", "raw", "cache_roi_week7")
     os.makedirs(roi_dir, exist_ok=True)
     meta_npz = os.path.join(roi_dir, "roi_boxes_meta.npz")
 
@@ -129,7 +129,7 @@ def prepare_stage2_zoom_cache(
     t0 = time.time()
     train_pids = set(pd.read_csv(os.path.join(base_dir, "data", "processed", "train.csv"))["patient_id"].astype(str))
     full_df = pd.read_csv(os.path.join(base_dir, "data", "processed", "full_dataset.csv")).reset_index(drop=True)
-    img_dir = os.path.join(base_dir, "datasets-PNG", "datasets-PNG")
+    img_dir = os.path.join(base_dir, "data", "raw", "datasets-PNG", "datasets-PNG")
     n = len(full_df)
 
     pids_arr = np.empty(n, dtype="<U16")

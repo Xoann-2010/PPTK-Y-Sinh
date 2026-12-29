@@ -58,7 +58,8 @@ def load_week2_experiment(base_dir: str, exp_name: str, backbone: str, loss_fn: 
     """Nạp lại kết quả chuẩn đã chạy trong Tuần 2 (checkpoint, history, val_preds, real-time)."""
     log_dir = os.path.join(base_dir, "outputs", "logs")
     table2_csv = os.path.join(base_dir, "outputs", "tables", "table2_week2_baseline.csv")
-    ckpt_path = os.path.join(base_dir, "outputs", "checkpoints", f"best_{exp_name}.pth")
+    _raw_ckpt = os.path.join(base_dir, "data", "raw", "checkpoints", f"best_{exp_name}.pth")
+    ckpt_path = _raw_ckpt if os.path.exists(_raw_ckpt) else os.path.join(base_dir, "outputs", "checkpoints", f"best_{exp_name}.pth")
     hist_path = os.path.join(log_dir, f"history_{exp_name}.csv")
     preds_path = os.path.join(log_dir, f"val_preds_{exp_name}.csv")
 
@@ -115,7 +116,8 @@ def load_or_run_experiment(
     """Nạp cache Tuần 3 nếu đã hoàn tất trước đó, hoặc chạy huấn luyện mới trên GPU."""
     exp_name = f"{backbone}_{loss_name}"
     log_dir = os.path.join(base_dir, "outputs", "logs")
-    ckpt_path = os.path.join(base_dir, "outputs", "checkpoints", f"best_{exp_name}.pth")
+    _raw_ckpt = os.path.join(base_dir, "data", "raw", "checkpoints", f"best_{exp_name}.pth")
+    ckpt_path = _raw_ckpt if os.path.exists(_raw_ckpt) else os.path.join(base_dir, "outputs", "checkpoints", f"best_{exp_name}.pth")
     hist_path = os.path.join(log_dir, f"history_{exp_name}.csv")
     preds_path = os.path.join(log_dir, f"val_preds_{exp_name}.csv")
     meta_path = os.path.join(log_dir, f"meta_{exp_name}.json")
@@ -298,8 +300,8 @@ def main():
     full_csv = os.path.join(BASE_DIR, "data", "processed", "full_dataset.csv")
     train_csv = os.path.join(BASE_DIR, "data", "processed", "train.csv")
     val_csv = os.path.join(BASE_DIR, "data", "processed", "val.csv")
-    img_dir = os.path.join(BASE_DIR, "datasets-PNG", "datasets-PNG")
-    cache_dir = os.path.join(BASE_DIR, "data", "cache_384_clahe")
+    img_dir = os.path.join(BASE_DIR, "data", "raw", "datasets-PNG", "datasets-PNG")
+    cache_dir = os.path.join(BASE_DIR, "data", "raw", "cache_384_clahe")
 
     prepare_preprocessed_cache(full_csv, img_dir, cache_dir, img_size=384, use_clahe=True)
     train_ds = CSXADataset(train_csv, img_dir, img_size=384, is_train=True, use_clahe=True, cache_dir=cache_dir, preload_ram=True, return_uint8=True)

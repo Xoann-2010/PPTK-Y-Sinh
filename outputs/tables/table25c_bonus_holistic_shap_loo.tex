@@ -1,0 +1,15 @@
+\begin{table}
+\caption{Exact Interventional SHAP and Leave-One-Out on 5-Arch Holistic Stack}
+\label{tab:bonus_holistic_shap}
+\begin{tabular}{lrrrrr}
+\toprule
+Component & Solo Test MAE (°) & OLS Weight & Mean |SHAP| (°) & Test MAE If Dropped (°) & ΔMAE If Dropped (°) \\
+\midrule
+ResNet-18 & 2.912700 & 0.150100 & 1.396100 & 2.609000 & 0.008200 \\
+ResNet-34 & 2.855600 & 0.256500 & 2.299200 & 2.607900 & 0.007100 \\
+ResNet-50 & 2.895500 & 0.162200 & 1.472500 & 2.611300 & 0.010400 \\
+EfficientNetV2-S & 2.810500 & 0.209800 & 2.015000 & 2.603200 & 0.002400 \\
+ConvNeXt-Tiny & 2.686400 & 0.251700 & 2.340100 & 2.646000 & 0.045100 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -75,7 +75,7 @@ def prepare_landmarks_cache(base_dir: str, img_size: int = 384) -> dict:
 
     t0 = time.time()
     full_csv = os.path.join(base_dir, "data", "processed", "full_dataset.csv")
-    json_dir = os.path.join(base_dir, "datasets-JSON", "datasets-JSON")
+    json_dir = os.path.join(base_dir, "data", "raw", "datasets-JSON", "datasets-JSON")
     df = pd.read_csv(full_csv)
     n = len(df)
 

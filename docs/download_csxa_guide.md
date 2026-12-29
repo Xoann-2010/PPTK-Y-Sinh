@@ -29,12 +29,12 @@ Bộ dữ liệu CSXA được công bố chính thức trên **Nature Scientifi
 Hãy đặt các file sau khi tải về vào đúng thư mục:
 
 ```
-cervical_cobb_regression/
+PPTK/
 └── data/
     └── raw/
         ├── csxa_metadata.csv (hoặc csxa_metadata.xlsx)
-        ├── images/           (Chứa toàn bộ 4.963 file .png)
-        └── annotations/      (Chứa toàn bộ 4.963 file .json)
+        ├── datasets-PNG/datasets-PNG/  (Chứa 4.963 file .png, không đưa lên Git)
+        └── datasets-JSON/datasets-JSON/ (Chứa 4.963 file .json, không đưa lên Git)
 ```
 
 > **Lưu ý:** Nếu bạn chưa kịp tải gói dữ liệu ảnh dung lượng lớn từ ScienceDB, hệ thống đã trang bị script tự động sinh tập dữ liệu mô phỏng chuẩn phân phối khoa học để bạn kiểm thử toàn bộ pipeline Thống kê Y sinh & Bảng 1 ngay lập tức.

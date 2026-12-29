@@ -35,7 +35,7 @@ def main():
     print("[BAT DAU] TRIEN KHAI TUAN 1: CHUAN BI DU LIEU & THONG KE MO TA (EDA)")
     print("=" * 80)
 
-    excel_arch = os.path.join(BASE_DIR, "data", "archives", "datasets.xlsx")
+    excel_arch = os.path.join(BASE_DIR, "data", "raw", "archives", "datasets.xlsx")
     excel_root = os.path.join(BASE_DIR, "datasets.xlsx")
     excel_file = excel_arch if os.path.exists(excel_arch) else excel_root
     raw_csv = os.path.join(BASE_DIR, "data", "raw", "csxa_metadata.csv")

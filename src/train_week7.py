@@ -116,7 +116,7 @@ def train_zoom_fpn_experiment(
 ):
     """Huấn luyện hoặc tái sử dụng CascadeZoomAnatFPN, chọn best theo Val Fusion MAE."""
     exp_name = f"{backbone}_zoom_fpn"
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
     log_dir = os.path.join(base_dir, "outputs", "logs")
     os.makedirs(ckpt_dir, exist_ok=True)
     os.makedirs(log_dir, exist_ok=True)

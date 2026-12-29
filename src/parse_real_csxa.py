@@ -15,10 +15,10 @@ if sys.platform == "win32":
         pass
 
 def parse_real_csxa(base_dir: str):
-    excel_arch = os.path.join(base_dir, "data", "archives", "datasets.xlsx")
+    excel_arch = os.path.join(base_dir, "data", "raw", "archives", "datasets.xlsx")
     excel_root = os.path.join(base_dir, "datasets.xlsx")
     excel_path = excel_arch if os.path.exists(excel_arch) else excel_root
-    img_dir = os.path.join(base_dir, "datasets-PNG", "datasets-PNG")
+    img_dir = os.path.join(base_dir, "data", "raw", "datasets-PNG", "datasets-PNG")
     output_csv = os.path.join(base_dir, "data", "raw", "csxa_metadata.csv")
 
     if not os.path.exists(excel_path):
@@ -104,5 +104,5 @@ def parse_real_csxa(base_dir: str):
     return df_clean
 
 if __name__ == "__main__":
-    base = "C:\\HUST\\PPTK"
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     parse_real_csxa(base)

@@ -1,0 +1,9 @@
+# Thông tin dự án. Không ghi họ tên, mã số sinh viên hay email ở đây.
+title: "Đánh giá sai số và mức độ đồng thuận giữa góc Cobb C2–C7 ước lượng tự động và giá trị tham chiếu trên ảnh X-quang cột sống cổ"
+milestone: M4            # mốc đang làm: M1, M2, M3, M4
+members:                 # mỗi thành viên một mục; thêm hoặc xoá cho đúng sĩ số
+  - id: TV1
+    github: "Xoann-2010"
+chapters: [1, 2, 3, 4, 5] # chương giáo trình liên quan
+data_type: "open"         # synthetic | open | restricted
+sharing: private          # private | public

@@ -17,8 +17,8 @@ from models import CervicalCobbRegressor
 def main():
     full_csv = os.path.join(BASE_DIR, "data", "processed", "full_dataset.csv")
     train_csv = os.path.join(BASE_DIR, "data", "processed", "train.csv")
-    img_dir = os.path.join(BASE_DIR, "datasets-PNG", "datasets-PNG")
-    cache_dir = os.path.join(BASE_DIR, "data", "cache_384_clahe")
+    img_dir = os.path.join(BASE_DIR, "data", "raw", "datasets-PNG", "datasets-PNG")
+    cache_dir = os.path.join(BASE_DIR, "data", "raw", "cache_384_clahe")
 
     prepare_preprocessed_cache(full_csv, img_dir, cache_dir, img_size=384, use_clahe=True)
     ds = CSXADataset(train_csv, img_dir, img_size=384, is_train=True, use_clahe=True, cache_dir=cache_dir)

@@ -155,25 +155,36 @@ def compute_table1(full_dataset_path: str, output_tables_dir: str):
     return table1_df
 
 
+from vn_plot_i18n import CURV_VN, apply_vn_mpl_style, tr_curv
+
+
 def generate_visualizations(full_dataset_path: str, output_figures_dir: str):
     df = pd.read_csv(full_dataset_path)
     os.makedirs(output_figures_dir, exist_ok=True)
 
     sns.set_theme(style="whitegrid", font="sans-serif")
+    apply_vn_mpl_style()
     palette = {"Lordosis": "#2b5c8f", "Straight": "#e07a5f", "Kyphosis": "#d62828", "S-shaped": "#81b29a"}
+    palette_vn = {CURV_VN[k]: v for k, v in palette.items()}
 
-    # Hình 1: Phân phối góc Cobb theo 4 loại độ cong
+    # Hình 1: Phân phối góc Cobb theo 4 nhóm hình thái độ cong
     plt.figure(figsize=(10, 6))
     for cur_type in ["Lordosis", "Straight", "Kyphosis", "S-shaped"]:
         subset = df[df["curvature_type"] == cur_type]
-        sns.kdeplot(subset["cobb_angle"], label=f"{cur_type} (Mean={subset['cobb_angle'].mean():.1f}°)", 
-                    color=palette[cur_type], linewidth=2.5, fill=True, alpha=0.15)
-    
-    plt.axvline(0, color="black", linestyle="--", alpha=0.7, label="Neutral Threshold (0°)")
-    plt.axvline(12, color="gray", linestyle=":", alpha=0.7, label="Normal Lordosis Threshold (12°)")
-    plt.title("Figure 1: Distribution of C2-C7 Cobb Angle Across Cervical Curvature Classifications", fontsize=13, weight="bold", pad=12)
-    plt.xlabel("C2-C7 Cobb Angle (degrees °)", fontsize=11)
-    plt.ylabel("Density", fontsize=11)
+        sns.kdeplot(
+            subset["cobb_angle"],
+            label=f"{tr_curv(cur_type)} (TB = {subset['cobb_angle'].mean():.1f}°)",
+            color=palette[cur_type],
+            linewidth=2.5,
+            fill=True,
+            alpha=0.15,
+        )
+
+    plt.axvline(0, color="black", linestyle="--", alpha=0.7, label="Ngưỡng trung tính (0°)")
+    plt.axvline(12, color="gray", linestyle=":", alpha=0.7, label="Ngưỡng ưỡn sinh lý (12°)")
+    plt.title("Hình 1 (Tuần 8): Phân bố Góc Cobb C2–C7 theo 4 Nhóm Hình thái Cột sống Cổ", fontsize=12.8, weight="bold", pad=12)
+    plt.xlabel("Góc Cobb C2–C7 (độ °)", fontsize=11)
+    plt.ylabel("Mật độ xác suất", fontsize=11)
     plt.legend(frameon=True, facecolor="white", framealpha=0.9, loc="upper right")
     plt.tight_layout()
     fig1_path = os.path.join(output_figures_dir, "fig1_cobb_angle_distribution.png")
@@ -181,33 +192,50 @@ def generate_visualizations(full_dataset_path: str, output_figures_dir: str):
     plt.close()
     print(f"[OK] Đã xuất Hình 1: {fig1_path}")
 
-    # Hình 2: Tương quan Góc Cobb theo Độ tuổi và Giới tính
+    # Hình 2: Tương quan Góc Cobb theo Độ tuổi
     plt.figure(figsize=(10, 6))
-    sns.scatterplot(data=df.sample(n=min(1500, len(df)), random_state=42), 
-                    x="age", y="cobb_angle", hue="curvature_type", 
-                    palette=palette, alpha=0.6, s=35, edgecolor="none")
-    sns.regplot(data=df, x="age", y="cobb_angle", scatter=False, color="#1d3557", line_kws={"linewidth": 2.5, "label": "Global Linear Trend"})
-    plt.title("Figure 2: Cervical Cobb Angle Variation Across Age Demographics", fontsize=13, weight="bold", pad=12)
-    plt.xlabel("Patient Age (years)", fontsize=11)
-    plt.ylabel("C2-C7 Cobb Angle (degrees °)", fontsize=11)
-    plt.legend(title="Curvature Type", frameon=True, facecolor="white", framealpha=0.9, loc="upper right")
+    df_sample = df.sample(n=min(1500, len(df)), random_state=42).copy()
+    df_sample["hinh_thai"] = df_sample["curvature_type"].map(CURV_VN)
+    sns.scatterplot(
+        data=df_sample,
+        x="age",
+        y="cobb_angle",
+        hue="hinh_thai",
+        palette=palette_vn,
+        alpha=0.6,
+        s=35,
+        edgecolor="none",
+    )
+    sns.regplot(
+        data=df,
+        x="age",
+        y="cobb_angle",
+        scatter=False,
+        color="#1d3557",
+        line_kws={"linewidth": 2.5, "label": "Xu hướng tuyến tính toàn cục"},
+    )
+    plt.title("Hình 2 (Tuần 8): Biến thiên Góc Cobb C2–C7 theo Độ tuổi Bệnh nhân", fontsize=12.8, weight="bold", pad=12)
+    plt.xlabel("Tuổi bệnh nhân (năm)", fontsize=11)
+    plt.ylabel("Góc Cobb C2–C7 (độ °)", fontsize=11)
+    plt.legend(title="Hình thái cột sống cổ", frameon=True, facecolor="white", framealpha=0.9, loc="upper right")
     plt.tight_layout()
     fig2_path = os.path.join(output_figures_dir, "fig2_age_vs_cobb_scatter.png")
     plt.savefig(fig2_path, dpi=300)
     plt.close()
     print(f"[OK] Đã xuất Hình 2: {fig2_path}")
 
-    # Hình 3: Đối chiếu tỷ lệ cân bằng Train / Val / Test
+    # Hình 3: Đối chiếu tỷ lệ cân bằng Huấn luyện / Thẩm định / Kiểm thử
     plt.figure(figsize=(8, 5))
     cross_tab = pd.crosstab(df["split"], df["curvature_type"], normalize="index") * 100
     cross_tab = cross_tab.loc[["train", "val", "test"]]
-    cross_tab.plot(kind="bar", stacked=True, color=[palette[c] for c in cross_tab.columns], figsize=(8, 5), width=0.55)
-    plt.title("Figure 3: Stratified Balance of Curvature Profiles Across Data Splits", fontsize=12, weight="bold", pad=12)
-    plt.xlabel("Data Partition", fontsize=11)
-    plt.ylabel("Proportion (%)", fontsize=11)
+    cross_tab.columns = [tr_curv(c) for c in cross_tab.columns]
+    cross_tab.plot(kind="bar", stacked=True, color=[palette_vn[c] for c in cross_tab.columns], figsize=(8, 5), width=0.55)
+    plt.title("Hình 3 (Tuần 8): Tỷ lệ Cân bằng Phân tầng 4 Hình thái trên 3 Tập Dữ liệu", fontsize=12, weight="bold", pad=12)
+    plt.xlabel("Phân tập dữ liệu", fontsize=11)
+    plt.ylabel("Tỷ lệ (%)", fontsize=11)
     plt.ylim(0, 105)
-    plt.xticks(ticks=[0, 1, 2], labels=["Train (70%)", "Validation (15%)", "Test (15%)"], rotation=0)
-    plt.legend(title="Curvature", bbox_to_anchor=(1.02, 1), loc="upper left")
+    plt.xticks(ticks=[0, 1, 2], labels=["Huấn luyện (70%)", "Thẩm định (15%)", "Kiểm thử (15%)"], rotation=0)
+    plt.legend(title="Hình thái", bbox_to_anchor=(1.02, 1), loc="upper left")
     plt.tight_layout()
     fig3_path = os.path.join(output_figures_dir, "fig3_split_balance.png")
     plt.savefig(fig3_path, dpi=300)

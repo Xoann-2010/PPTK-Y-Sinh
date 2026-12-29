@@ -1,6 +1,6 @@
 """
 Tạo bài thuyết trình Báo cáo Tiến độ Tuần 4 theo mẫu template HUST (hust_powerpoint_template_part03.pptx).
-Output: C:\\HUST\\PPTK\\BAO_CAO_TUAN_4_HUST.pptx (15 slides)
+Output: PPTK/BAO_CAO_TUAN_4_HUST.pptx (15 slides)
 """
 import copy
 import sys
@@ -14,8 +14,10 @@ from pptx.enum.shapes import MSO_SHAPE
 sys.stdout.reconfigure(encoding="utf-8")
 
 TPL = r"C:/Users/ADMIN/.gemini/antigravity/brain/27ab6acf-60d6-4fb5-88a5-de0d2346158b/.user_uploaded/media_1794839192820_b1ce599b.pptx"
-OUT = r"C:/HUST/PPTK/reports/slides/BAO_CAO_TUAN_4_HUST.pptx"
-FIG = r"C:/HUST/PPTK/outputs/figures/"
+from pathlib import Path as _Path
+_ROOT = _Path(__file__).resolve().parents[1]
+OUT = str(_ROOT / "reports" / "slides" / "BAO_CAO_TUAN_4_HUST.pptx")
+FIG = str(_ROOT / "reports" / "figures") + "/"
 
 FONT = "Lato"
 RED = RGBColor(0xC0, 0x00, 0x00)

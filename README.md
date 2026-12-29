@@ -1,87 +1,88 @@
-# Phân tích Hồi quy Học sâu Định lượng Góc Cobb & Chẩn đoán Hình thái Cột sống Cổ (CSXA)
+# Đánh giá sai số và mức độ đồng thuận giữa góc Cobb C2–C7 ước lượng tự động và giá trị tham chiếu trên ảnh X-quang cột sống cổ
 
-> **Dự án Nghiên cứu Phân tích Thống kê & Học sâu Y sinh (Tuần 1 → Tuần 8 Capstone) — Đại học Bách khoa Hà Nội (HUST)**  
-> Thực nghiệm trên bộ dữ liệu X-quang cột sống cổ chuẩn hóa lâm sàng **CSXA** ($N = 4.962$ bệnh nhân: **Train `3.471`** · **Validation `743`** · **Independent Test `748`**, tuân thủ tuyệt đối *Patient-Level Zero Test Leakage*).
+Dự án học phần **Cơ sở Thống kê Y sinh và Khoa học Dữ liệu (BSDS)**, tổ chức theo chuẩn [bsds-project-template](https://github.com/fossbk-spec/bsds-project-template) trên bộ dữ liệu mở **Cervical Spine X-ray Atlas (CSXA)**.
 
----
+> **Lưu ý dữ liệu & vệ sinh kho mã:** Dữ liệu ảnh X-quang thô (`datasets-PNG/`, `datasets-JSON/`), tệp Excel/ZIP nguồn, bộ nhớ đệm tiền xử lý, trọng số mô hình (`.pth`), tài liệu PDF và bản thảo nặng được lưu cục bộ trong `data/raw/` (bị `.gitignore` chặn) để tuân thủ nghiêm ngặt chính sách không đưa dữ liệu thô/PDF/tệp nén lên GitHub.
 
-## 1. Tổng quan Kết quả Đạt được (Test Độc lập, $N = 748$)
+## 1. Mục tiêu dự án
 
-| Hạng mục / Chỉ số Y sinh | Đường cơ sở Tuần 2 (`ResNet-18 MSE`) | Đỉnh Toàn ảnh Tuần 4 (`5-Arch TTA-3`) | Lai Giải phẫu Tuần 6 (`Cross-Hybrid`) | **Hệ thống Hoàn chỉnh Tuần 7–8** | Mức Cải thiện |
-|:---|---:|---:|---:|---:|:---:|
-| **Cobb MAE (°)** | `3,075` | `2,595` | `2,310` | **`2,118`** `[1,975; 2,265]` | **`-31,1%` ($p < 10^{-4}$)** |
-| **MedAE (°)** | `2,538` | `2,075` | `1,829` | **`1,567`** `[1,471; 1,704]` | **`-38,3%`** |
-| **Tỷ lệ Đạt chuẩn Lâm sàng $\le 5^\circ$** | `81,02%` | `87,97%` | `90,78%` | **`93,45%`** `[91,71; 95,19]` | **`+12,43 điểm %`** |
-| **Độ chính xác Cao ($\le 2^\circ / \le 3^\circ$)** | `40,0% / 57,8%` | `49,5% / 64,4%` | `55,3% / 72,7%` | **`59,0% / 75,13%`** | **`+19,0 / +17,4 điểm %`** |
-| **ICC(2,1) / Lin's CCC** | `0,9472 / 0,9472` | `0,9597 / 0,9597` | `0,9682 / 0,9682` | **`0,9712 / 0,9712`** | **Cấp độ Chuyên gia** |
-| **Tương đương Passing-Bablok** | Lệch tỷ lệ | Lệch tỷ lệ | Tiệm cận | **`Slope = 0,994`, `Int = -0,054`** | **Đạt chuẩn kép 100%** |
-| **Định vị 23 Mốc xương (MRE / SDR $\le 2\text{px}$)** | — | — | `1,403 px / 84,22%` | **`1,158 px / 92,17%`** | **`0,972 px` trên C2** |
-| **Chẩn đoán 4 Lớp Hình thái (`Acc / S-F1`)** | `65,11% / 12,15%` | `65,11% / 12,15%` | `65,11% / 12,15%` | **`83,02% / 62,27%`** | **`Macro AUC = 96,13%`** |
-| **Phủ Conformal 95% trên `Kyphosis`** | — | — | `88,31%` | **`92,21%`** (`CQR-Mondrian`) | **Bảo chứng Phân nhóm** |
-| **Stress-Test 10 Nhiễu (`MAE` trung bình)** | — | `2,8457°` (`84,26%`) | — | **`2,2214°` (`91,98%`)** | **`+0,55° .. +0,76°` Gain** |
+Trên cùng một ảnh X-quang nghiêng cột sống cổ trong tập kiểm thử nội bộ (`N = 748`), dự án đánh giá hai câu hỏi trọng tâm (theo hướng thẩm định sai số và mức độ đồng thuận phép đo; tính chất thăm dò sau chuỗi thực nghiệm đa tuần):
 
-![Tổng kết Quỹ đạo Nghiên cứu 8 Tuần CSXA](outputs/figures/fig28_week8_master_8week_synthesis.png)
+1. **Câu hỏi chính:** Hệ thống thác đa giai đoạn định vị giải phẫu (**Cascade**) giảm sai số tuyệt đối trung bình (`MAE`) góc Cobb C2–C7 bao nhiêu độ so với đường cơ sở hồi quy trực tiếp toàn ảnh (**ResNet-18 MSE**)?
+2. **Câu hỏi phụ:** Mức độ đồng thuận và sai khác từng ca giữa **Cascade** và giá trị tham chiếu của bác sĩ lớn đến đâu (độ lệch trung bình, giới hạn đồng thuận 95% Bland–Altman, tỷ lệ ca `|sai số| ≤ 5°`, độ tin cậy `ICC(2,1)`, độ phủ khoảng dự đoán Mondrian mục tiêu 95%, và hiệu năng trên nhóm khó `Kyphosis`)?
 
-<details>
-<summary><b>Xem thêm 3 Biểu đồ Capstone Tuần 8 (Hình 25–27, 300 DPI)</b></summary>
+### Tóm tắt kết quả chính (Tập kiểm thử nội bộ, `N = 748`, `seed = 42`)
 
-1. **Chẩn đoán 4 Lớp Hình thái & Pha Uốn cong Cơ sinh học (`83,02% Acc`):**  
-   ![Meta-Stacking Morphology](outputs/figures/fig25_week8_morphology_stacking_and_inflection.png)
-2. **Kiểm thử Chịu lỗi Lâm sàng qua 10 Điều kiện Nhiễu X-quang:**  
-   ![Clinical Stress-Test](outputs/figures/fig26_week8_clinical_stress_test.png)
-3. **Bland-Altman, Passing-Bablok & Đường cong Sai số Tích lũy CED (`W2 -> W8`):**  
-   ![Bland-Altman and CED](outputs/figures/fig27_week8_final_bland_altman_and_ced.png)
+| Chỉ số (sai số = dự đoán − tham chiếu) | ResNet-18 MSE | Cascade (trước hiệu chỉnh PB) | Chênh lệch / Nhận định |
+|---|---:|---:|---|
+| **MAE (°)** | `3,075` | **`2,118`** `[1,980; 2,267]` | Giảm trung bình **`0,957°`** (`KTC 95% [0,797; 1,113]°`, Wilcoxon `p ≈ 1,97 × 10⁻²⁷`) |
+| **MedAE (°)** | `2,538` | **`1,568`** `[1,472; 1,707]` | Giảm `0,970°` |
+| **Số ca `|sai số| ≤ 5°`** | `606/748 (81,02%)` | **`699/748 (93,45%)`** | Tăng ròng `93/748 (+12,43 điểm %)`, McNemar chính xác `p ≈ 3,11 × 10⁻¹⁷` |
+| **Độ lệch TB (Bias, °)** | `−0,272` | **`−0,119`** | Gần 0; độ dốc sai số tỷ lệ `p = 0,1809` |
+| **95% LoA Bland–Altman (°)** | `[−7,95; +7,41]` | **`[−5,84; +5,60]`** | Thu hẹp đáng kể nhưng **vẫn vượt ngưỡng ±5°** |
+| **ICC(2,1) / Lin's CCC** | `0,9472 / 0,9472` | **`0,9712 / 0,9712`** | Chỉ số đồng thuận bổ trợ |
+| **Độ phủ CQR-Mondrian (mục tiêu 95%)** | — | **`722/748 (96,52%)`** | Riêng `Kyphosis` (`n = 77`): `70/77 (90,91%)`, `MAE = 3,029°` |
 
-</details>
+![So sánh ghép cặp và Bland–Altman](reports/figures/bsds_bland_altman_paired_comparison.png)
 
----
+## 2. Mô tả dữ liệu
 
-## 2. Cấu trúc Thư mục Dự án
+- **Nguồn dữ liệu:** *Cervical Spine X-ray Atlas (CSXA)* — Ran et al., *Scientific Data* 11, 625 (2024), DOI: [`10.1038/s41597-024-03383-0`](https://doi.org/10.1038/s41597-024-03383-0), lưu trữ ScienceDB: [`10.57760/sciencedb.15391`](https://doi.org/10.57760/sciencedb.15391). Giấy phép: **CC BY 4.0**.
+- **Quy mô:** Từ `5.000` hồ sơ gốc, loại `37` hồ sơ thiếu ảnh PNG và `1` hồ sơ thuộc nhóm hình thái ngoài phạm vi/thiếu nhãn → còn **`4.962` hồ sơ** (`Train: 3.471` · `Validation: 743` · `Test nội bộ: 748`, phân tầng theo 4 nhóm hình thái: `Lordosis`, `Straight`, `S-shaped`, `Kyphosis`, `seed = 42`).
+- **Tệp dữ liệu sạch trong kho mã (`data/processed/`):** `full_dataset.csv`, `train.csv`, `val.csv`, `test.csv`, và `test_paired_predictions.csv` (mô tả đầy đủ tại [`data/data_dictionary.csv`](data/data_dictionary.csv) và [`data/manifest.yml`](data/manifest.yml)).
+- **Biến chính:** `age` (tuổi), `gender` (`Male`/`Female`), `curvature_type` (4 lớp hình thái), `cobb_angle` (góc Cobb C2–C7, độ; dương = ưỡn cổ, âm = gù cổ), `symptom` (`Symptomatic`/`Asymptomatic`), cùng dự đoán ghép cặp `pred_resnet18_mse`, `pred_cascade` và khoảng dự đoán CQR-Mondrian trên `N = 748` ca.
+
+## 3. Quy trình làm việc
 
 ```text
-PPTK/
-├── src/                         # 29 module cốt lõi (Dataset, FPN/Zoom-FPN, XAI, Biostats, Conformal, Stress-Test, Visualize)
-├── scripts/                     # Kịch bản thực thi Tuần 1–8 (run_week1.py .. run_week8.py) & tạo slide
-├── data/
-│   ├── raw/                     # Siêu dữ liệu gốc csxa_metadata.csv (4.962 ca)
-│   ├── processed/               # Phân chia phân tầng 70/15/15: full_dataset.csv, train.csv, val.csv, test.csv
-│   └── archives/                # Bảng Excel nguồn datasets.xlsx (*file .zip ảnh/JSON giữ cục bộ, loại khỏi Git*)
-├── outputs/
-│   ├── tables/                  # Toàn bộ 26 bảng thống kê (Bảng 1–24) dưới 3 định dạng .csv / .md / .tex
-│   ├── figures/                 # Toàn bộ 28 biểu đồ khoa học 300 DPI (fig1 .. fig28)
-│   ├── logs/                    # Lịch sử huấn luyện, dự đoán Val/Test, tổng kết JSON (week4..8)
-│   └── checkpoints/             # Cấu hình ensemble (*trọng số .pth giữ cục bộ do vượt giới hạn 100 MiB của GitHub*)
-├── reports/
-│   ├── markdown/                # Báo cáo chi tiết Tuần 1–8 & Báo cáo Tổng kết Master 8 Tuần
-│   ├── pdf/                     # Bản PDF báo cáo từng tuần (Tuần 1–8)
-│   └── slides/                  # 12 bài trình chiếu PowerPoint (.pptx) qua các tuần
-├── docs/                        # 33 bài báo khoa học tham khảo (The Spine Journal, v.v.), tài liệu XSTK & hướng dẫn CSXA
-├── requirements.txt             # Thư viện Python cần thiết
-└── README.md                    # Tài liệu hướng dẫn chính
+data/raw/ (chỉ lưu cục bộ, bị .gitignore chặn)
+  ├── datasets-PNG/, datasets-JSON/, archives/datasets.xlsx
+  ├── cache_384_clahe/, cache_roi_week7/, checkpoints/*.pth
+  └── local_archive/ (tài liệu PDF, ZIP, DOCX/PPTX nặng, bản nháp cũ)
+        ↓
+data/scripts/01_prepare_csxa_processed.py  →  data/processed/*.csv
+        ↓
+notebooks/01_cleaning.ipynb  →  02_eda.ipynb  →  03_inference.ipynb
+        ↓
+reports/final_report.md, reports/results.json, reports/figures/*.png, claims/claim_register.csv
 ```
 
-> **Lưu ý về dữ liệu ảnh nặng & checkpoints:** Do GitHub giới hạn kích thước tệp đơn `< 100 MiB` và dung lượng lưu trữ lớn, thư mục ảnh X-quang gốc (`datasets-PNG/`, `datasets-JSON/`), bộ nhớ đệm tiền xử lý (`data/cache_384_clahe/`, `data/cache_roi_week7/`), tệp nén (`data/archives/*.zip`) và trọng số `.pth` (`outputs/checkpoints/*.pth`, `43–109 MiB/file`) được loại trừ qua [`.gitignore`](.gitignore) nhưng vẫn được bảo toàn nguyên vẹn trên máy cục bộ.
+- Tài liệu theo chuẩn BSDS: [`docs/01`](docs/01_CLINICAL_QUESTION_TEMPLATE.md) – [`docs/08`](docs/08_PROJECT_REFLECTION_TEMPLATE.md), [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md), [`docs/DECISIONS.md`](docs/DECISIONS.md), [`docs/AI_USAGE_DECLARATION.md`](docs/AI_USAGE_DECLARATION.md), [`prompts/PROMPT_LOG.md`](prompts/PROMPT_LOG.md).
+- Báo cáo cuối: [`reports/final_report.md`](reports/final_report.md) · Ghi chú tiến độ: [`M1`](reports/progress/M1.md), [`M2`](reports/progress/M2.md), [`M3`](reports/progress/M3.md), [`M4`](reports/progress/M4.md).
+- Mã nguồn và kết quả thực nghiệm học sâu gốc (`scripts/run_week1.py`..`run_week8.py`, `outputs/tables/`, `outputs/logs/`, `outputs/figures/`) được giữ nguyên để phục vụ đối chiếu và tái lập chuyên sâu.
 
----
+## 4. Cài đặt và thực thi
 
-## 3. Tài liệu & Báo cáo Trọng tâm
-
-- **Báo cáo Tổng kết Toàn khóa 8 Tuần:** [`reports/markdown/BAO_CAO_TONG_KET_8_TUAN_CSXA.md`](reports/markdown/BAO_CAO_TONG_KET_8_TUAN_CSXA.md)
-- **Báo cáo Chi tiết Tuần 8 (Capstone):** [`reports/markdown/BAO_CAO_CHI_TIET_TUAN_8.md`](reports/markdown/BAO_CAO_CHI_TIET_TUAN_8.md)
-- **Báo cáo Chi tiết Các Tuần 1–7:** [`reports/markdown/`](reports/markdown/) · **Bản PDF:** [`reports/pdf/`](reports/pdf/) · **Slides:** [`reports/slides/`](reports/slides/)
-- **Bảng Tổng hợp Số liệu Tuần 8:** [`table21`](outputs/tables/table21_week8_morphology_stacking.md) · [`table22`](outputs/tables/table22_week8_clinical_stress_test.md) · [`table23`](outputs/tables/table23_week8_final_biostats_ci.md) · [`table24`](outputs/tables/table24_week8_subgroup_fairness.md)
-
----
-
-## 4. Hướng dẫn Tái lập Thực nghiệm
+Cần Python 3.12 trở lên và Git (hoặc dùng GitHub Codespaces). Chạy được trên Windows, macOS, Linux.
 
 ```bash
-# Cài đặt môi trường
-pip install -r requirements.txt
-
-# Chạy từ thư mục gốc PPTK (sử dụng -B để tránh phát sinh __pycache__)
-python -B scripts/run_week1.py   # Chuẩn hóa dữ liệu & EDA (Bảng 1, Hình 1-3)
-python -B scripts/run_week4.py   # Đánh giá Thống kê Y sinh Toàn diện Tuần 4 (Bảng 6-8)
-python -B scripts/run_week7.py   # Thác Native-RoI ZoomFPN & Mondrian Conformal (Bảng 17-20B)
-python -B scripts/run_week8.py   # Meta-Stacking 4 lớp, Stress-Test & Chứng nhận Y sinh (Bảng 21-24)
+python run.py setup            # tạo .venv và cài requirements.txt (chạy một lần)
+python run.py hygiene          # kiểm tra vệ sinh kho mã: PDF, dữ liệu thô, khoá, lời giải
+python run.py data             # xác minh hoặc tái tạo các CSV trong data/processed/
+python run.py analysis         # chạy tuần tự notebooks/01 -> 02 -> 03
+python run.py check M4         # kiểm tra toàn bộ 8 tiêu chí mốc M4
+python run.py report           # sinh reports/progress/STATUS.md
+python run.py test             # chạy bộ kiểm thử pytest của bộ công cụ
 ```
+
+Ghi chú tái lập nhánh học sâu gốc (yêu cầu GPU & dữ liệu đầy đủ trong `data/raw/` cùng `torch`/`torchvision` đã cài trong môi trường hệ thống):
+
+```bash
+python -B scripts/run_week1.py   # EDA & phân chia dữ liệu CSXA
+python -B scripts/run_week8.py   # Đánh giá tổng hợp Cascade, Stress-Test & Bảng 21–24
+```
+
+## 5. Giới hạn của nghiên cứu
+
+1. **Tập kiểm thử nội bộ được dùng lặp lại:** Tập `N = 748` đã được đánh giá qua nhiều tuần phát triển mô hình (Tuần 4–8). Cần thẩm định ngoài mẫu trên bộ dữ liệu đa trung tâm độc lập trước khi khẳng định khả năng khái quát hóa.
+2. **Đơn vị quan sát & nhãn tham chiếu:** Mã `P_0001..P_5000` được tạo theo số thứ tự hồ sơ trong `src/parse_real_csxa.py`; kết quả đồng thuận so sánh một dự đoán với một nhãn tham chiếu duy nhất nên không thay thế đánh giá độ lặp lại giữa nhiều bác sĩ chuyên khoa.
+3. **Giới hạn đồng thuận từng ca:** Dù độ lệch trung bình gần 0 (`−0,119°`) và KTC 95% hệ số góc Passing–Bablok chứa `1`, **95% LoA (`[−5,84°; +5,60°]`) vẫn vượt nhẹ ngưỡng tham khảo `±5°`**; vẫn còn `49/748` ca Cascade vượt `5°` (trong đó `19` ca từng đạt ngưỡng với `ResNet-18 MSE`).
+4. **Phân nhóm nhỏ và chênh lệch hiệu năng:** Nhóm `Kyphosis` (`n = 77`) có `MAE = 3,029°` và độ phủ khoảng dự đoán CQR-Mondrian là `90,91%` (thấp hơn mục tiêu `95%`); nhóm `Asymptomatic` chỉ có `23` ca ở tập kiểm thử nội bộ nên độ bất định lớn.
+5. **Đóng góp của bước kết hợp cuối:** So riêng với nhánh `Dual-ZoomFPN`, mức giảm `MAE` của bước tổ hợp cuối chỉ là `0,001°` (KTC 95% `[−0,026°; 0,030°]`), chưa có bằng chứng rõ về lợi ích tăng thêm so với `Dual-ZoomFPN` đơn lẻ.
+
+---
+
+Xem [CONTRIBUTING.md](CONTRIBUTING.md), [rubric](docs/RUBRIC.md), [checklist nộp bài](docs/SUBMISSION_CHECKLIST.md) và [chính sách sử dụng AI](docs/AI_POLICY.md). Quy tắc cho công cụ AI theo [AGENTS.md](AGENTS.md).
+
+## Giấy phép
+Mã nguồn của mẫu: MIT (`LICENSE`). Biểu mẫu và tài liệu của mẫu: CC BY 4.0 (`LICENSE-docs`). Dữ liệu CSXA: CC BY 4.0 (xem `data/manifest.yml`). Chi tiết: [LICENSE_NOTES.md](LICENSE_NOTES.md).

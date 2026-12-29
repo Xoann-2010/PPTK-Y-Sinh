@@ -137,9 +137,9 @@ def extract_visual_cams_for_cases(
     device: torch.device,
 ) -> list:
     """Trích xuất ảnh CLAHE, mốc JSON và bản đồ nhiệt CAM cho danh sách các ca cần vẽ Hình 13–14."""
-    cache_dir = os.path.join(base_dir, "data", "cache_384_clahe")
-    json_dir = os.path.join(base_dir, "datasets-JSON", "datasets-JSON")
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    cache_dir = os.path.join(base_dir, "data", "raw", "cache_384_clahe")
+    json_dir = os.path.join(base_dir, "data", "raw", "datasets-JSON", "datasets-JSON")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
 
     mean_gpu = torch.tensor([0.485, 0.456, 0.406], device=device, dtype=torch.float32).view(1, 3, 1, 1)
     std_gpu = torch.tensor([0.229, 0.224, 0.225], device=device, dtype=torch.float32).view(1, 3, 1, 1)
@@ -187,7 +187,7 @@ def main():
     print(f"[{start_dt.strftime('%Y-%m-%d %H:%M:%S')}] [BẮT ĐẦU] KẾ HOẠCH TUẦN 5: XAI (GRAD-CAM), OUTLIER AUDIT, UNCERTAINTY & CALIBRATION", flush=True)
     print("=" * 88, flush=True)
 
-    ckpt_dir = os.path.join(BASE_DIR, "outputs", "checkpoints")
+    ckpt_dir = os.path.join(BASE_DIR, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(BASE_DIR, "data", "raw", "checkpoints")) else os.path.join(BASE_DIR, "outputs", "checkpoints")
     log_dir = os.path.join(BASE_DIR, "outputs", "logs")
     tables_dir = os.path.join(BASE_DIR, "outputs", "tables")
     figures_dir = os.path.join(BASE_DIR, "outputs", "figures")
@@ -197,8 +197,8 @@ def main():
     train_csv = os.path.join(BASE_DIR, "data", "processed", "train.csv")
     val_csv = os.path.join(BASE_DIR, "data", "processed", "val.csv")
     test_csv = os.path.join(BASE_DIR, "data", "processed", "test.csv")
-    img_dir = os.path.join(BASE_DIR, "datasets-PNG", "datasets-PNG")
-    cache_dir = os.path.join(BASE_DIR, "data", "cache_384_clahe")
+    img_dir = os.path.join(BASE_DIR, "data", "raw", "datasets-PNG", "datasets-PNG")
+    cache_dir = os.path.join(BASE_DIR, "data", "raw", "cache_384_clahe")
 
     train_mean_cobb = float(pd.read_csv(train_csv)["cobb_angle"].mean())
     test_meta_df = pd.read_csv(test_csv).reset_index(drop=True)

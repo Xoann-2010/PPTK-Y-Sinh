@@ -28,8 +28,46 @@ SRC_DIR = os.path.join(BASE_DIR, "src")
 sys.path.append(SRC_DIR)
 
 from dataset import prepare_preprocessed_cache, CSXADataset
+from metrics import compute_regression_metrics
 from train_baseline import train_experiment, format_duration
 from visualize_week2 import plot_preprocessing_samples, plot_training_curves, plot_val_scatter
+
+
+def load_existing_week2_experiment(base_dir: str, backbone: str, loss_name: str):
+    """Nạp lại checkpoint & kết quả baseline Tuần 2 (Tuần 9 học kỳ) nếu đã có sẵn."""
+    exp_name = f"{backbone}_{loss_name}"
+    log_dir = os.path.join(base_dir, "outputs", "logs")
+    table2_csv = os.path.join(base_dir, "outputs", "tables", "table2_week2_baseline.csv")
+    _raw_ckpt = os.path.join(base_dir, "data", "raw", "checkpoints", f"best_{exp_name}.pth")
+    ckpt_path = _raw_ckpt if os.path.exists(_raw_ckpt) else os.path.join(base_dir, "outputs", "checkpoints", f"best_{exp_name}.pth")
+    hist_path = os.path.join(log_dir, f"history_{exp_name}.csv")
+    preds_path = os.path.join(log_dir, f"val_preds_{exp_name}.csv")
+
+    if not all(os.path.exists(p) for p in [ckpt_path, hist_path, preds_path, table2_csv]):
+        return None
+    t2_df = pd.read_csv(table2_csv)
+    t2_row = t2_df[t2_df["Experiment"] == exp_name]
+    if len(t2_row) == 0:
+        return None
+    r0 = t2_row.iloc[0]
+    hist_df = pd.read_csv(hist_path)
+    pred_df = pd.read_csv(preds_path)
+    if "error" not in pred_df.columns:
+        pred_df["error"] = pred_df["y_pred"] - pred_df["y_true"]
+
+    metrics = compute_regression_metrics(pred_df["y_true"].values, pred_df["y_pred"].values)
+    metrics.update({
+        "experiment": exp_name,
+        "backbone": backbone,
+        "loss_fn": loss_name,
+        "best_epoch": int(r0["Best Epoch"]),
+        "start_time": str(r0["Start Time"]),
+        "end_time": str(r0["End Time"]),
+        "avg_epoch_s": float(r0["Avg s/Epoch"]),
+        "train_time_s": float(r0["Real Time (s)"]),
+    })
+    print(f"[REUSE W2] {exp_name:22s} | Best Ep {metrics['best_epoch']:02d} | Val MAE: {metrics['mae']:.4f}°", flush=True)
+    return metrics, hist_df, pred_df
 
 
 def export_table2(results_list: list, tables_dir: str):
@@ -97,8 +135,8 @@ def main():
     full_csv = os.path.join(BASE_DIR, "data", "processed", "full_dataset.csv")
     train_csv = os.path.join(BASE_DIR, "data", "processed", "train.csv")
     val_csv = os.path.join(BASE_DIR, "data", "processed", "val.csv")
-    img_dir = os.path.join(BASE_DIR, "datasets-PNG", "datasets-PNG")
-    cache_dir = os.path.join(BASE_DIR, "data", "cache_384_clahe")
+    img_dir = os.path.join(BASE_DIR, "data", "raw", "datasets-PNG", "datasets-PNG")
+    cache_dir = os.path.join(BASE_DIR, "data", "raw", "cache_384_clahe")
 
     prepare_preprocessed_cache(full_csv, img_dir, cache_dir, img_size=384, use_clahe=True)
     plot_preprocessing_samples(BASE_DIR, figures_dir, img_size=384)
@@ -123,20 +161,24 @@ def main():
     best_metrics_dict = None
 
     for cfg in configs:
-        metrics, hist_df, pred_df = train_experiment(
-            base_dir=BASE_DIR,
-            backbone=cfg["backbone"],
-            loss_name=cfg["loss_name"],
-            epochs=25,
-            batch_size=32,
-            lr=3e-4,
-            img_size=384,
-            patience=8,
-            num_workers=0,
-            seed=42,
-            train_ds=train_ds,
-            val_ds=val_ds,
-        )
+        reused = load_existing_week2_experiment(BASE_DIR, cfg["backbone"], cfg["loss_name"])
+        if reused is not None:
+            metrics, hist_df, pred_df = reused
+        else:
+            metrics, hist_df, pred_df = train_experiment(
+                base_dir=BASE_DIR,
+                backbone=cfg["backbone"],
+                loss_name=cfg["loss_name"],
+                epochs=25,
+                batch_size=32,
+                lr=3e-4,
+                img_size=384,
+                patience=8,
+                num_workers=0,
+                seed=42,
+                train_ds=train_ds,
+                val_ds=val_ds,
+            )
         results.append(metrics)
         histories[cfg["label"]] = hist_df
 

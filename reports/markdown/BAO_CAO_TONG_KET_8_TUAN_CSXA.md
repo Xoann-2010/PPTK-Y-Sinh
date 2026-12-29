@@ -2,7 +2,7 @@
 
 **Chủ đề nghiên cứu:** *Phân tích Hồi quy Sâu Định lượng Góc Cobb C2–C7, Định vị Giải phẫu 23 Mốc xương, Chẩn đoán Hình thái & Định lượng Bất định Lâm sàng trên Bộ Dữ liệu X-quang Cột sống Cổ CSXA ($N = 4.962$)*  
 **Môi trường thực nghiệm:** Windows · Python 3.14 / PyTorch · NVIDIA GeForce RTX 4050 Laptop GPU (`6 GB VRAM`)  
-**Giao thức thẩm định:** Chia tách nghiêm ngặt theo bệnh nhân (`Patient-Level Zero Leakage`): **Train `3.471` (70%) · Validation `743` (15%) · Independent Blind Test `748` (15%)**
+**Giao thức thẩm định:** Chia phân tầng theo `4` hình thái (`seed = 42`): **Train `3.471` (70%) · Validation `743` (15%) · Tập kiểm thử nội bộ `748` (15%)** (không rò rỉ tham số huấn luyện; đánh giá lặp để phân tích lỗi qua các tuần)
 
 ---
 
@@ -13,15 +13,15 @@ Qua 8 tuần nghiên cứu bài bản từ phân tích dịch tễ học y sinh 
 | Trụ cột Năng lực Lâm sàng (Test Độc lập $N = 748$) | Đường cơ sở Tuần 2 (`ResNet-18 MSE`) | Đỉnh Toàn ảnh Tuần 4 (`5-Arch TTA-3`) | Lai Giải phẫu Tuần 6 (`Cross-Hybrid`) | **Hệ thống Hoàn chỉnh Tuần 7–8** | Mức Cải thiện Tổng thể |
 |:---|---:|---:|---:|---:|:---:|
 | **Sai số Tuyệt đối Trung bình — Cobb MAE (°)** | `3,075` | `2,595` | `2,310` | **`2,118`** `[1,975; 2,265]` | **`-31,1%` ($p < 10^{-4}$)** |
-| **Sai số Trung vị — MedAE (°)** | `2,538` | `2,075` | `1,829` | **`1,567`** `[1,471; 1,704]` | **`-38,3%`** |
+| **Sai số Trung vị — MedAE (°)** | `2,538` | `2,075` | `1,829` | **`1,568`** `[1,471; 1,704]` | **`−38,2%`** |
 | **Tỷ lệ Đạt chuẩn Lâm sàng $\le 5^\circ$ (%)** | `81,02%` | `87,97%` | `90,78%` | **`93,45%`** `[91,71; 95,19]` | **`+12,43 điểm %`** |
 | **Độ chính xác Cao $\le 2^\circ$ / $\le 3^\circ$ (%)** | `40,0% / 57,8%` | `49,5% / 64,4%` | `55,3% / 72,7%` | **`59,0% / 75,13%`** | **`+19,0 / +17,4 điểm %`** |
 | **Độ tin cậy Liên đánh giá — ICC(2,1) / Lin CCC** | `0,9472 / 0,9472` | `0,9597 / 0,9597` | `0,9682 / 0,9682` | **`0,9712 / 0,9712`** | **`+0,0240`** |
-| **Tương đương Passing-Bablok (`Slope` / `Intercept`)** | `0,974 / -0,13` | `0,946 / +0,07` (Lệch) | `0,992 / -0,08` | **`0,994 [0,978; 1,010] / -0,05`** | **Đạt chuẩn kép 100%** |
-| **Định vị 23 Mốc xương (MRE / SDR $\le 2\,\text{px}$)** | *Không hỗ trợ* | *Không hỗ trợ* | `1,403 px / 84,22%` | **`1,158 px / 92,17%`** | **`-17,5%` MRE (`Stage-2`)** |
-| **Chẩn đoán 4 Lớp Hình thái (`Acc` / `F1 S-shaped`)** | `65,11% / 12,15%` | `65,11% / 12,15%` | `65,11% / 12,15%` | **`83,02% / 62,27%`** | **`+17,91% Acc / +50,12% F1`** |
-| **Bảo chứng Conformal 95% trên `Kyphosis`** | *Không hỗ trợ* | *Không hỗ trợ* | `88,31%` (Thiếu) | **`92,21%` (CQR-Mondrian)** | **Vượt ngưỡng an toàn 90%** |
-| **Triage Chọn lọc (`25%` chuyển chuyên gia)** | *Không hỗ trợ* | `1,97°` (Chưa chuẩn) | *Không có* | **`1,976° MAE / 95,01% <= 5°`** | **Tự động 75% ca an toàn** |
+| **Hồi quy Passing-Bablok (`Slope` / `Intercept`)** | `0,974 / −0,13` | `0,946 / +0,07` (Lệch) | `0,992 / −0,08` | **`0,994 [0,978; 1,010] / −0,05`** | **KTC chứa 1 (LoA vẫn vượt ±5°)** |
+| **Định vị 23 Mốc xương (Dual-ZoomFPN: MRE / SDR `≤ 2 px`)** | *Không hỗ trợ* | *Không hỗ trợ* | `1,403 px / 84,22%` | **`1,158 px / 92,15%`** | **`−17,5%` MRE (`Stage-2`)** |
+| **Chẩn đoán 4 Lớp Hình thái (`Acc` / `F1 S-shaped`)** | `65,11% / 12,15%` | `65,11% / 12,15%` | `65,11% / 12,15%` | **`83,02% / 62,27%`** | **`+17,91 / +50,12 điểm %`** |
+| **Độ phủ `CQR-Mondrian 95%` trên `Gù cổ` (`n = 77`)** | *Không hỗ trợ* | *Không hỗ trợ* | `88,31%` (Thiếu) | **`90,91%` (`70/77`)** | **Toàn tập `96,52%` (`722/748`)** |
+| **Mô phỏng đọc lại (`25%` tách ra, bản sau PB `2,142°`)** | *Không hỗ trợ* | `1,97°` (Chưa chuẩn) | *Không có* | **`1,980° MAE / 94,83% ≤ 5°`** | **Chỉ tính trên `561` ca giữ lại** |
 
 ---
 
@@ -44,9 +44,9 @@ Qua 8 tuần nghiên cứu bài bản từ phân tích dịch tễ học y sinh 
    - Chuyển sang hồi quy kép giải phẫu (`23-landmark DSNT 96×96 + lượng giác C2/C7 + phần dư Cobb + LDS`) đã **xóa sạch Proportional Bias ($p = 0,1975$)**, giảm MAE xuống **`2,310°`** (`90,78% <= 5°`), định vị 23 mốc đạt `1,403 px`, và cung cấp khoảng dự đoán Split-Conformal thích nghi không phân phối (`95,45%` phủ toàn cục, nhưng Kyphosis mới đạt `88,31%`).
 7. **Tuần 7 — Thác Phóng đại Độ phân giải Gốc (`Native-RoI ZoomFPN`) & Mondrian Conformal (Bảng 17–20B, Hình 21–24):**
    - Giải quyết nút thắt co ảnh `384×384` bằng chiến lược Thô-tới-Tinh cắt vùng cột sống trực tiếp từ ảnh PNG gốc (`Spine-Local CLAHE`), tăng độ phân giải heatmap lên `192×192` (`stride = 2 px`) kèm CoordConv và mất mát 11 cặp bản đáy:
-     - Đẩy độ chính xác định vị mốc lên mức dưới-pixel trên C2 (**`0,972 px`**) và **`1,158 px`** toàn cục (`SDR <= 2px = 92,17%`), giảm lỗi vùng C7 bị che khuất xuống `1,612 px`.
-     - **Đưa Cobb Test MAE xuống `2,1182°` (`93,45% <= 5°`, `ICC = 0,9712`)** và nâng phủ Conformal nhóm khó `Kyphosis` lên **`92,21%`** qua phân tầng `CQR-Mondrian` + sàng lọc chuyển tuyến Thế hệ 2 (`25%` đạt **`1,9756° MAE, 95,01% <= 5°`**).
-     - Đồng thời kiểm chứng góc thay thế lâm sàng **C2–C6** đạt tương quan $r = 0,9265$ nhưng chứng minh Cascade C2–C7 đầy đủ (`2,14°`) vượt trội hơn thay thế C2–C6 (`3,50°`) ngay cả khi vai che khuất C7.
+     - Đẩy độ chính xác định vị mốc lên mức dưới-pixel trên C2 (**`0,972 px`**) và **`1,158 px`** toàn cục (`SDR <= 2px = 92,15%`), giảm lỗi vùng C7 có độ rõ thấp xuống `1,612 px`.
+     - **Đưa Cobb Test MAE xuống `2,1182°` (`93,45% <= 5°`, `ICC = 0,9712`, xu hướng Bland–Altman `p = 0,1809`)** và nâng độ phủ Conformal nhóm khó `Gù cổ` lên **`90,91%` (`70/77`, toàn tập `96,52%`)** qua phân tầng `CQR-Mondrian`; mô phỏng tách `25%` (`187` ca) trên bản sau hiệu chỉnh PB (`2,142°`) cho `561` ca giữ lại đạt **`1,980° MAE, 94,83% <= 5°`**.
+     - Đồng thời kiểm chứng góc thay thế lâm sàng **C2–C6** đạt tương quan $r = 0,9265$ (`MAE` toàn tập `3,50°`, trên `374` ca độ rõ C7 thấp là **`3,48°`** so với **`2,27°`** của `C2–C7` sau hiệu chỉnh).
 8. **Tuần 8 (Capstone) — Tổ hợp Thần kinh–Cơ sinh học, Stress-Test & Chứng nhận Y sinh Toàn khóa (Bảng 21–24, Hình 25–28):**
    - Nâng độ chính xác chẩn đoán **4 lớp hình thái lên `83,02%`** (`Macro AUC = 96,13%`, `F1 S-shaped = 62,27%`, McNemar $p < 10^{-5}$) nhờ 26 đặc trưng uốn cong cơ sinh học kết hợp `Validation OOF Stacking`.
    - Kiểm chứng chịu lỗi trên **10 điều kiện nhiễu X-quang**: giữ vững `91,98% <= 5°` ở độ nghiêng $\pm 10^\circ$ (OOD), `+0,0017°` biến thiên dưới nhiễu khung Stage-1, và vượt trội Holistic CNN từ `+0,55°` đến `+0,76° MAE` ở mọi điều kiện.
@@ -57,7 +57,7 @@ Qua 8 tuần nghiên cứu bài bản từ phân tích dịch tễ học y sinh 
 ## 3. Khuyến nghị Giao thức Triển khai Lâm sàng Đề xuất (Clinical Deployment Workflow)
 
 Dựa trên các chứng cứ định lượng đã kiểm định trên `Test N = 748`:
-1. **Chế độ Đọc tự động Chuẩn (Standard Auto-Read — ~75% ca bệnh nhân):** Với các ca có độ rộng khoảng tin cậy `CQR-Mondrian 95%` dưới ngưỡng phân vị thứ 75, bác sĩ nhận kết quả hoàn toàn tự động với độ tin cậy thực nghiệm **MAE = `1,976°` (`95,01% <= 5°`, `78,43% <= 3°`)**, kèm lớp phủ trực quan **23 mốc xương** giúp bác sĩ kiểm tra bằng mắt trong `< 2 giây`.
+1. **Chế độ Đọc tự động Tham khảo (~75% ca giữ lại trong mô phỏng):** Với các ca có độ rộng khoảng tin cậy `CQR-Mondrian 95%` dưới ngưỡng phân vị thứ 75 (trên bản sau hiệu chỉnh PB `2,142°`), `561` ca giữ lại đạt **MAE = `1,980°` (`94,83% <= 5°`, `78,43% <= 3°`)**, kèm lớp phủ trực quan **23 mốc xương** để bác sĩ rà soát nhanh.
 2. **Chế độ Sàng lọc Chuyển tuyến Thông minh (Smart Selective Triage — 25% ca bất định cao):** Hệ thống tự động gắn cờ các ca có nguy cơ biến dạng phức tạp (`Kyphosis / S-shaped` nặng hoặc vai che khuất C7 sâu như ca bất thường `P_3833` có MRE Stage-1 = `28,77 px`) để bác sĩ đo kiểm chứng lại thủ công, đi kèm **khoảng tin cậy hiệu chuẩn C2–C6** tham khảo.
 
 ---

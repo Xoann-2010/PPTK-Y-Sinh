@@ -1,13 +1,13 @@
 {
-  "start_time": "2026-12-01 18:50:27",
-  "end_time": "2026-12-01 18:52:46",
-  "total_time_s": 138.9,
+  "start_time": "2026-12-17 12:59:35",
+  "end_time": "2026-12-17 13:01:39",
+  "total_time_s": 124.44,
   "step_timings_s": {
-    "step1_cache_lds_ram": 2.78,
-    "step2_train_models": 0.12,
-    "step3_tta3_inference": 123.8,
-    "step4_tables_conformal": 6.27,
-    "step5_plots_export": 5.88
+    "step1_cache_lds_ram": 1.17,
+    "step2_train_models": 0.07,
+    "step3_tta3_inference": 115.27,
+    "step4_tables_conformal": 4.17,
+    "step5_plots_export": 3.74
   },
   "lds_summary": {
     "min_w": 0.73,

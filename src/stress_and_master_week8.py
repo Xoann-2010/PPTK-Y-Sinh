@@ -89,10 +89,10 @@ def extract_stage2_train_val_test_bundle(base_dir: str, device: torch.device) ->
     train_csv = os.path.join(base_dir, "data", "processed", "train.csv")
     val_csv = os.path.join(base_dir, "data", "processed", "val.csv")
     test_csv = os.path.join(base_dir, "data", "processed", "test.csv")
-    img_dir = os.path.join(base_dir, "datasets-PNG", "datasets-PNG")
-    cache_384_dir = os.path.join(base_dir, "data", "cache_384_clahe")
-    roi_cache_dir = os.path.join(base_dir, "data", "cache_roi_week7")
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    img_dir = os.path.join(base_dir, "data", "raw", "datasets-PNG", "datasets-PNG")
+    cache_384_dir = os.path.join(base_dir, "data", "raw", "cache_384_clahe")
+    roi_cache_dir = os.path.join(base_dir, "data", "raw", "cache_roi_week7")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
 
     lm_map = prepare_landmarks_cache(base_dir, img_size=384)
     stage1_map = extract_stage1_dual_preds(base_dir, device)
@@ -619,9 +619,9 @@ def run_clinical_stress_test(base_dir: str, bundle: dict, device: torch.device, 
     files = test_df["image_file"].astype(str).tolist()
     y_test = test_df["cobb_angle"].values.astype(np.float64)
 
-    cache_384 = os.path.join(base_dir, "data", "cache_384_clahe")
-    roi_dir = os.path.join(base_dir, "data", "cache_roi_week7")
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    cache_384 = os.path.join(base_dir, "data", "raw", "cache_384_clahe")
+    roi_dir = os.path.join(base_dir, "data", "raw", "cache_roi_week7")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
 
     imgs_full = [cv2.imread(os.path.join(cache_384, fn), cv2.IMREAD_GRAYSCALE) for fn in files]
     imgs_roi = [cv2.imread(os.path.join(roi_dir, fn), cv2.IMREAD_GRAYSCALE) for fn in files]
@@ -875,8 +875,8 @@ def evaluate_final_biostats_and_fairness(base_dir: str, bundle: dict, pred_curv_
     Bảng 24: Kiểm định Công bằng & Độ tin cậy 15 Phân nhóm Lâm sàng/Nhân khẩu học (Final Cascade vs W4 Holistic).
     """
     log_dir = os.path.join(base_dir, "outputs", "logs")
-    cache_384 = os.path.join(base_dir, "data", "cache_384_clahe")
-    json_dir = os.path.join(base_dir, "datasets-JSON", "datasets-JSON")
+    cache_384 = os.path.join(base_dir, "data", "raw", "cache_384_clahe")
+    json_dir = os.path.join(base_dir, "data", "raw", "datasets-JSON", "datasets-JSON")
 
     test_df = bundle["test_df"].copy()
     pids = test_df["patient_id"].astype(str).values

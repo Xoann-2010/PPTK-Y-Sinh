@@ -1,25 +1,44 @@
-# Python bytecode & caches
+.venv
 __pycache__/
-*.py[cod]
-*$py.class
 .pytest_cache/
-*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+.env
+*.key
+*.pem
+data/raw/*
+!data/raw/.gitkeep
+export/
 
-# OS & Office temp / lock files
+# Tài liệu toàn văn: không đưa bài báo, sách, slide PDF vào repo (ghi DOI hoặc đường dẫn thay vào đó)
+*.[pP][dD][fF]
+
+# Dữ liệu thô: để ngoài repo, mô tả nguồn ở data/manifest.yml; chỉ data/processed/ vào repo
+*.dcm
+*.nii
+*.nii.gz
+*.edf
+*.bdf
+*.dat
+*.hea
+*.mat
+*.sav
+*.dta
+*.sas7bdat
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.tgz
+# Python bytecode & OS / Office temp files
+*.py[cod]
+*.class
+*.egg-info/
 ~$*
 Thumbs.db
 Desktop.ini
-.DS_Store
 .vscode/
 
-# Heavy local datasets & generated image caches (preserved locally, excluded from GitHub 100 MiB/repo limits)
-/datasets-PNG/
-/datasets-JSON/
-/data/archives/*.zip
-!/data/archives/*.xlsx
-/data/cache_384_clahe/
-/data/cache_roi_week7/
-
-# Heavy PyTorch model weights (>40-108 MiB .pth files; config JSONs remain tracked)
+# Heavy PyTorch checkpoints (kept locally in data/raw/checkpoints/ or outputs/checkpoints/)
 /outputs/checkpoints/*.pth
 !/outputs/checkpoints/*.json

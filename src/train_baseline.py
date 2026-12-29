@@ -155,7 +155,7 @@ def train_experiment(
     std_gpu = torch.tensor([0.229, 0.224, 0.225], device=device, dtype=torch.float32).view(1, 3, 1, 1)
 
     if train_ds is None or val_ds is None:
-        img_dir = os.path.join(base_dir, "datasets-PNG", "datasets-PNG")
+        img_dir = os.path.join(base_dir, "data", "raw", "datasets-PNG", "datasets-PNG")
         cache_dir = os.path.join(base_dir, "data", f"cache_{img_size}_clahe")
         train_csv = os.path.join(base_dir, "data", "processed", "train.csv")
         val_csv = os.path.join(base_dir, "data", "processed", "val.csv")
@@ -185,7 +185,7 @@ def train_experiment(
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-6)
     scaler = torch.amp.GradScaler(enabled=(device.type == "cuda"))
 
-    ckpt_dir = os.path.join(base_dir, "outputs", "checkpoints")
+    ckpt_dir = os.path.join(base_dir, "data", "raw", "checkpoints") if os.path.isdir(os.path.join(base_dir, "data", "raw", "checkpoints")) else os.path.join(base_dir, "outputs", "checkpoints")
     log_dir = os.path.join(base_dir, "outputs", "logs")
     os.makedirs(ckpt_dir, exist_ok=True)
     os.makedirs(log_dir, exist_ok=True)

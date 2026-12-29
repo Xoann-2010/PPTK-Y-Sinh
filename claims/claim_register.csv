@@ -1,0 +1,9 @@
+claim_id,claim,evidence_path,effect_or_ci_or_level,p_value,author,reviewer
+C01,Bộ dữ liệu CSXA sau lọc còn 4.962 hồ sơ hợp lệ không thiếu giá trị (Train 3.471; Val 743; Test nội bộ 748),data/processed/full_dataset.csv,N=4962 (3471/743/748; 0 missing),,TV1,TV1
+C02,Trên tập kiểm thử nội bộ (N=748) Cascade giảm sai số tuyệt đối trung bình 0.957 độ so với ResNet-18 MSE,reports/results.json,Mean diff=0.957° (95% Boot CI: 0.797–1.113°),<0.0001 (Wilcoxon),TV1,TV1
+C03,Cascade nâng tỷ lệ ca đạt ngưỡng |sai số|<=5 độ từ 606/748 (81.02%) lên 699/748 (93.45%) với 112 ca cải thiện và 19 ca xấu đi,reports/results.json,Net gain=+12.43 điểm % (93/748),3.11e-17 (McNemar),TV1,TV1
+C04,Sai số tuyệt đối trung bình và trung vị của Cascade lần lượt là 2.118 độ và 1.568 độ,reports/results.json,"MAE=2.118° [1.980; 2.267]; MedAE=1.568° [1.472; 1.707]",,TV1,TV1
+C05,Độ lệch trung bình Bland-Altman của Cascade gần 0 nhưng giới hạn đồng thuận 95% vẫn vượt nhẹ ngưỡng ±5 độ,reports/results.json,"Bias=-0.119°; 95% LoA=[-5.84°; +5.60°]; slope p=0.1809",0.1809,TV1,TV1
+C06,"Hệ số tin cậy nội lớp ICC(2,1) và tương hợp Lin's CCC của Cascade trên N=748 đều đạt 0.9712",reports/results.json,"ICC(2,1)=0.9712 [0.9669; 0.9750]; CCC=0.9712",,TV1,TV1
+C07,Khoảng dự đoán CQR-Mondrian phủ 96.52% toàn mẫu nhưng nhóm Kyphosis (n=77) chỉ đạt 90.91% với MAE 3.029 độ,reports/results.json,"All=722/748 (96.52%); Kyphosis=70/77 (90.91%), MAE=3.029°",,TV1,TV1
+C08,Chênh lệch MAE giữa hệ thống Cascade cuối và nhánh đơn lẻ Dual-ZoomFPN rất nhỏ chưa có bằng chứng rõ về lợi ích tăng thêm,outputs/tables/table23_week8_final_biostats_ci.md,Delta MAE=0.001° (95% CI: -0.026° đến +0.030°),,TV1,TV1

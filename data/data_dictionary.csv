@@ -1,0 +1,45 @@
+file,column,description,type,unit,valid_range
+data/processed/full_dataset.csv,patient_id,Mã định danh hồ sơ ẩn danh sinh từ số thứ tự bản ghi (không chứa thông tin cá nhân),string,,P_0001..P_5000
+data/processed/full_dataset.csv,image_file,Tên tệp ảnh X-quang nghiêng cột sống cổ tương ứng trong bộ CSXA gốc,string,,*.png
+data/processed/full_dataset.csv,age,Tuổi bệnh nhân tại thời điểm chụp X-quang,int,năm,10..95
+data/processed/full_dataset.csv,gender,Giới tính sinh học (Male/Female),category,,Male|Female
+data/processed/full_dataset.csv,curvature_type,Phân loại hình thái độ cong cột sống cổ theo Toyama sửa đổi,category,,Lordosis|Straight|S-shaped|Kyphosis
+data/processed/full_dataset.csv,cobb_angle,Góc Cobb C2–C7 tham chiếu do bác sĩ đo (dương = ưỡn cổ; âm = gù cổ),float,độ,-60..80
+data/processed/full_dataset.csv,symptom,Tình trạng triệu chứng (quy đổi từ mã bệnh: 2 = Asymptomatic; khác 2 = Symptomatic),category,,Symptomatic|Asymptomatic
+data/processed/full_dataset.csv,split,Tập dữ liệu sau phân chia phân tầng 70/15/15 (seed=42),category,,train|val|test
+data/processed/train.csv,patient_id,Mã định danh hồ sơ ẩn danh sinh từ số thứ tự bản ghi,string,,P_0001..P_5000
+data/processed/train.csv,image_file,Tên tệp ảnh X-quang nghiêng cột sống cổ tương ứng,string,,*.png
+data/processed/train.csv,age,Tuổi bệnh nhân tại thời điểm chụp X-quang,int,năm,10..95
+data/processed/train.csv,gender,Giới tính sinh học (Male/Female),category,,Male|Female
+data/processed/train.csv,curvature_type,Phân loại hình thái độ cong cột sống cổ,category,,Lordosis|Straight|S-shaped|Kyphosis
+data/processed/train.csv,cobb_angle,Góc Cobb C2–C7 tham chiếu do bác sĩ đo,float,độ,-60..80
+data/processed/train.csv,symptom,Tình trạng triệu chứng quy đổi từ mã bệnh,category,,Symptomatic|Asymptomatic
+data/processed/train.csv,split,Nhãn tập dữ liệu (luôn là train),category,,train
+data/processed/val.csv,patient_id,Mã định danh hồ sơ ẩn danh sinh từ số thứ tự bản ghi,string,,P_0001..P_5000
+data/processed/val.csv,image_file,Tên tệp ảnh X-quang nghiêng cột sống cổ tương ứng,string,,*.png
+data/processed/val.csv,age,Tuổi bệnh nhân tại thời điểm chụp X-quang,int,năm,10..95
+data/processed/val.csv,gender,Giới tính sinh học (Male/Female),category,,Male|Female
+data/processed/val.csv,curvature_type,Phân loại hình thái độ cong cột sống cổ,category,,Lordosis|Straight|S-shaped|Kyphosis
+data/processed/val.csv,cobb_angle,Góc Cobb C2–C7 tham chiếu do bác sĩ đo,float,độ,-60..80
+data/processed/val.csv,symptom,Tình trạng triệu chứng quy đổi từ mã bệnh,category,,Symptomatic|Asymptomatic
+data/processed/val.csv,split,Nhãn tập dữ liệu (luôn là val),category,,val
+data/processed/test.csv,patient_id,Mã định danh hồ sơ ẩn danh sinh từ số thứ tự bản ghi,string,,P_0001..P_5000
+data/processed/test.csv,image_file,Tên tệp ảnh X-quang nghiêng cột sống cổ tương ứng,string,,*.png
+data/processed/test.csv,age,Tuổi bệnh nhân tại thời điểm chụp X-quang,int,năm,10..95
+data/processed/test.csv,gender,Giới tính sinh học (Male/Female),category,,Male|Female
+data/processed/test.csv,curvature_type,Phân loại hình thái độ cong cột sống cổ,category,,Lordosis|Straight|S-shaped|Kyphosis
+data/processed/test.csv,cobb_angle,Góc Cobb C2–C7 tham chiếu do bác sĩ đo,float,độ,-60..80
+data/processed/test.csv,symptom,Tình trạng triệu chứng quy đổi từ mã bệnh,category,,Symptomatic|Asymptomatic
+data/processed/test.csv,split,Nhãn tập dữ liệu (luôn là test),category,,test
+data/processed/test_paired_predictions.csv,patient_id,Mã định danh hồ sơ ẩn danh trên tập kiểm thử nội bộ (N=748),string,,P_0001..P_5000
+data/processed/test_paired_predictions.csv,image_file,Tên tệp ảnh X-quang nghiêng cột sống cổ tương ứng,string,,*.png
+data/processed/test_paired_predictions.csv,age,Tuổi bệnh nhân tại thời điểm chụp X-quang,int,năm,10..95
+data/processed/test_paired_predictions.csv,gender,Giới tính sinh học (Male/Female),category,,Male|Female
+data/processed/test_paired_predictions.csv,curvature_type,Phân loại hình thái độ cong cột sống cổ tham chiếu,category,,Lordosis|Straight|S-shaped|Kyphosis
+data/processed/test_paired_predictions.csv,symptom,Tình trạng triệu chứng quy đổi từ mã bệnh,category,,Symptomatic|Asymptomatic
+data/processed/test_paired_predictions.csv,cobb_angle,Góc Cobb C2–C7 tham chiếu do bác sĩ đo,float,độ,-60..80
+data/processed/test_paired_predictions.csv,pred_resnet18_mse,Góc Cobb C2–C7 dự đoán bởi mô hình đường cơ sở ResNet-18 MSE (Tuần 2),float,độ,-60..80
+data/processed/test_paired_predictions.csv,pred_cascade,Góc Cobb C2–C7 dự đoán bởi hệ thống Cascade (trước hiệu chỉnh PB; Tuần 7–8),float,độ,-60..80
+data/processed/test_paired_predictions.csv,pi95_mondrian_low,Cận dưới khoảng dự đoán CQR-Mondrian mục tiêu 95% của hệ thống Cascade,float,độ,-80..80
+data/processed/test_paired_predictions.csv,pi95_mondrian_high,Cận trên khoảng dự đoán CQR-Mondrian mục tiêu 95% của hệ thống Cascade,float,độ,-80..100
+data/processed/test_paired_predictions.csv,pred_curvature_w8,Nhãn hình thái cột sống cổ dự đoán bởi bộ tổ hợp W8 Calibrated Meta-Stacking,category,,Lordosis|Straight|S-shaped|Kyphosis

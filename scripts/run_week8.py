@@ -154,6 +154,7 @@ def main():
     n_ref15 = int(round(0.15 * len(widths)))
     keep_idx = np.argsort(widths)[: len(widths) - n_ref15]
     preds_dict = bio_meta["preds_dict"]
+    preds_dict["y_test_idx"] = y_test_idx
     preds_dict["retained85_errs"] = np.abs(preds_dict["w8_cas"][keep_idx] - preds_dict["y_true"][keep_idx])
 
     t13_df = pd.read_csv(os.path.join(tables_dir, "table13_week6_landmark_localization.csv"))

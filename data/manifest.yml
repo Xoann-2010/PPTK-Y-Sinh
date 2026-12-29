@@ -1,0 +1,26 @@
+datasets:
+  - file: data/processed/full_dataset.csv
+    source: "Cervical Spine X-ray Atlas (CSXA), Ran et al., Scientific Data 2024 (DOI: 10.1038/s41597-024-03383-0; ScienceDB: 10.57760/sciencedb.15391)"
+    license: "CC BY 4.0"
+    redistributable: true
+    synthetic: false
+  - file: data/processed/train.csv
+    source: "Cervical Spine X-ray Atlas (CSXA), Ran et al., Scientific Data 2024 (DOI: 10.1038/s41597-024-03383-0; ScienceDB: 10.57760/sciencedb.15391)"
+    license: "CC BY 4.0"
+    redistributable: true
+    synthetic: false
+  - file: data/processed/val.csv
+    source: "Cervical Spine X-ray Atlas (CSXA), Ran et al., Scientific Data 2024 (DOI: 10.1038/s41597-024-03383-0; ScienceDB: 10.57760/sciencedb.15391)"
+    license: "CC BY 4.0"
+    redistributable: true
+    synthetic: false
+  - file: data/processed/test.csv
+    source: "Cervical Spine X-ray Atlas (CSXA), Ran et al., Scientific Data 2024 (DOI: 10.1038/s41597-024-03383-0; ScienceDB: 10.57760/sciencedb.15391)"
+    license: "CC BY 4.0"
+    redistributable: true
+    synthetic: false
+  - file: data/processed/test_paired_predictions.csv
+    source: "Dự đoán ghép cặp trên tập kiểm thử nội bộ (N=748) sinh từ mô hình ResNet-18 MSE và Cascade trên bộ dữ liệu CSXA (DOI: 10.1038/s41597-024-03383-0)"
+    license: "CC BY 4.0"
+    redistributable: true
+    synthetic: false
